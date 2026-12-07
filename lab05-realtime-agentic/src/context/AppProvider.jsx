@@ -1,9 +1,10 @@
-import { createContext, useContext, useEffect, useReducer } from 'react';
+import { useEffect, useReducer } from 'react';
 import { appReducer, initialState } from './appReducer';
-
-export const AppStateContext = createContext(null);
-export const AppDispatchContext = createContext(null);
-export const AppThemeContext = createContext('dark');
+import {
+  AppDispatchContext,
+  AppStateContext,
+  AppThemeContext,
+} from './appContexts';
 
 export function AppProvider({ children }) {
   const [state, dispatch] = useReducer(appReducer, initialState);
@@ -22,24 +23,4 @@ export function AppProvider({ children }) {
       </AppThemeContext.Provider>
     </AppStateContext.Provider>
   );
-}
-
-export function useAppState() {
-  const ctx = useContext(AppStateContext);
-  if (ctx === null) {
-    throw new Error('useAppState must be used inside AppProvider');
-  }
-  return ctx;
-}
-
-export function useAppDispatch() {
-  const ctx = useContext(AppDispatchContext);
-  if (ctx === null) {
-    throw new Error('useAppDispatch must be used inside AppProvider');
-  }
-  return ctx;
-}
-
-export function useAppTheme() {
-  return useContext(AppThemeContext);
 }

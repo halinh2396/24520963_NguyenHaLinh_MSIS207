@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Bot, CheckCircle2, FileText, Play, ShieldAlert, XCircle } from 'lucide-react';
-import { useAppState } from '../context/AppProvider';
+import { useAppState } from '../context/appContexts';
 
 export function WebMcpPanel() {
   const { mcpLogs } = useAppState();

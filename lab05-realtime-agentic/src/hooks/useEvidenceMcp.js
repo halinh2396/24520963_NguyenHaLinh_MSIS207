@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useAppDispatch, useAppState } from '../context/AppProvider';
+import { useAppDispatch, useAppState } from '../context/appContexts';
 
 /**
  * Exercise 3.1: Exposing React Read-Only Tool via W3C WebMCP navigator.modelContext.
@@ -10,7 +10,10 @@ export function useEvidenceMcp() {
   const { evidenceList } = useAppState();
   const dispatch = useAppDispatch();
   const evidenceRef = useRef(evidenceList);
-  evidenceRef.current = evidenceList;
+
+  useEffect(() => {
+    evidenceRef.current = evidenceList;
+  }, [evidenceList]);
 
   useEffect(() => {
     if (!('modelContext' in navigator)) return undefined;

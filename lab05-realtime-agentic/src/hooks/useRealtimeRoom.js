@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import Pusher from 'pusher-js';
-import { useAppDispatch } from '../context/AppProvider';
+import { useAppDispatch } from '../context/appContexts';
 
 /**
  * Exercise 2.1: Leak-Free WebSocket Hook.

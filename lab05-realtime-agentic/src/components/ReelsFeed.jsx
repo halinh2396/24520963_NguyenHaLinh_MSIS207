@@ -1,4 +1,4 @@
-import { useAppState } from '../context/AppProvider';
+import { useAppState } from '../context/appContexts';
 import { ReelCard } from './ReelCard';
 import '../styles/Reels.css';
 

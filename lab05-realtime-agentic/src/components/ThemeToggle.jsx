@@ -1,6 +1,6 @@
 import { memo, useRef } from 'react';
 import { Moon, Sun } from 'lucide-react';
-import { useAppDispatch, useAppTheme } from '../context/AppProvider';
+import { useAppDispatch, useAppTheme } from '../context/appContexts';
 
 /**
  * Isolated ThemeToggle component (Exercise 0.1).

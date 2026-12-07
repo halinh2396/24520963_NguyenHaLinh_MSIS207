@@ -1,6 +1,6 @@
 import { useId, useMemo } from 'react';
 import { ChevronLeft, ChevronRight, Filter, Search } from 'lucide-react';
-import { useAppDispatch, useAppState } from '../context/AppProvider';
+import { useAppDispatch, useAppState } from '../context/appContexts';
 import { EvidenceCard } from './EvidenceCard';
 import '../styles/EvidenceGrid.css';
 

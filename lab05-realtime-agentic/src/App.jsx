@@ -1,6 +1,7 @@
 import { useCallback, useEffect } from 'react';
 import { Bot, Film, LayoutGrid, MessageSquare, ShieldCheck } from 'lucide-react';
-import { AppProvider, useAppDispatch, useAppState } from './context/AppProvider';
+import { AppProvider } from './context/AppProvider';
+import { useAppDispatch, useAppState } from './context/appContexts';
 import { ThemeToggle } from './components/ThemeToggle';
 import { EvidenceGrid } from './components/EvidenceGrid';
 import { ReelsFeed } from './components/ReelsFeed';

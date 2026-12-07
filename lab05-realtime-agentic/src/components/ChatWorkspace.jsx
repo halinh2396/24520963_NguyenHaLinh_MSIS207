@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { LogIn, Menu, MessageSquare, Radio, Send, Shield } from 'lucide-react';
-import { useAppDispatch, useAppState } from '../context/AppProvider';
+import { useAppDispatch, useAppState } from '../context/appContexts';
 import { useRealtimeRoom } from '../hooks/useRealtimeRoom';
 import { signInWithGoogle } from '../lib/firebase';
 import '../styles/ChatWorkspace.css';

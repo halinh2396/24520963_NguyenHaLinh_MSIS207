@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useAppDispatch } from '../context/AppProvider';
+import { useAppDispatch } from '../context/appContexts';
 
 /**
  * Exercise 3.2: Human-in-the-Loop Consent Gate on Mutating WebMCP Tool.
