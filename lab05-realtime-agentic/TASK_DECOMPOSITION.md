@@ -75,12 +75,12 @@ Full implementation of all **Lab 5 Exercises (0.1, 0.2, 1.1, 1.2, 2.1, 2.2, 3.1,
 
 ## 3. Completion Status
 - [x] Phase 0: Governance & scaffolding
-- [ ] Exercise 0.1: Pure `useReducer` & Split Context
-- [ ] Exercise 0.2: Zero-Effect Derived Pagination & `@container` Queries
-- [ ] Exercise 1.1: 60fps Vertical Reels & `IntersectionObserver`
-- [ ] Exercise 1.2: Express 5 & Mongoose 8 Atomic `$inc`
-- [ ] Exercise 2.1: Leak-Free WebSocket & Firebase v10+ Modular SDK
-- [ ] Exercise 2.2: MongoDB Change Streams & Token-Verified API
-- [ ] Exercise 3.1: W3C WebMCP `searchEvidenceClips`
-- [ ] Exercise 3.2: HITL Consent, `/public/llms.txt` & WCAG 2.2 AA UI
-- [ ] Final Lint, Build, Live Browser Verification & Evidence
+- [x] Exercise 0.1: Pure `useReducer` & Split Context (Verified: `ThemeToggle` render count stayed constant across page shifts)
+- [x] Exercise 0.2: Zero-Effect Derived Pagination & `@container` Queries (Verified: Page 1/2 derived via `useMemo`, 375x812 zero overflow)
+- [x] Exercise 1.1: 60fps Vertical Reels & `IntersectionObserver` (Verified: `scroll-snap-type: y mandatory`, GPU `@keyframes marquee`, semantic buttons)
+- [x] Exercise 1.2: Express 5 & Mongoose 8 Atomic `$inc` (Verified: `PATCH /api/v2/reels/:id/endorse` HTTP 200, count 505 -> 506)
+- [x] Exercise 2.1: Leak-Free WebSocket & Firebase v10+ Modular SDK (Verified: `1 Active Socket` preserved across messages & room switches)
+- [x] Exercise 2.2: MongoDB Change Streams & Token-Verified API (Verified: `POST /api/v2/chat` with `verifyFirebaseToken` guard)
+- [x] Exercise 3.1: W3C WebMCP `searchEvidenceClips` (Verified: `readOnlyHint: true` returned 5 Himass clips)
+- [x] Exercise 3.2: HITL Consent, `/public/llms.txt` & WCAG 2.2 AA UI (Verified: `requestUserInteraction` modal + `@container` 600px drawer at 375x812)
+- [x] Final Lint, Build, Live Browser Verification & Evidence (0 ESLint errors, 0 console errors, 0 failed HTTP requests)

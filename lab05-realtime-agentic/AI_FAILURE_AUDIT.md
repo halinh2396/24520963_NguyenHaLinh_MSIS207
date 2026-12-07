@@ -130,8 +130,8 @@ Enforce `await client.requestUserInteraction({ type: 'confirm', reason: ... })` 
 
 | # | Failure Category | Root Cause | Fix File | Status |
 |---|---|---|---|---|
-| 01 | Reactive Loop WebSocket | `[messages]` in `useEffect` deps | `src/hooks/useRealtimeRoom.js` | Pending Verification |
-| 02 | Firebase v8 Namespaces | Legacy `firebase.*` global API | `src/lib/firebase.js` | Pending Verification |
-| 03 | Mongoose Callbacks & Race | Callback API + non-atomic `save()` | `server/routes/reels.js` | Pending Verification |
-| 04 | Dead Deps & `useEffect` Slice | EOL packages + derived state in `useEffect` | `EvidenceGrid.jsx`, `Reels.css` | Pending Verification |
-| 05 | Zero-Consent WebMCP Tool | Missing `requestUserInteraction()` gate | `src/hooks/useWebMcpChatTools.js` | Pending Verification |
+| 01 | Reactive Loop WebSocket | `[messages]` in `useEffect` deps | `src/hooks/useRealtimeRoom.js` | Verified & Fixed (`1 Active Socket` preserved) |
+| 02 | Firebase v8 Namespaces | Legacy `firebase.*` global API | `src/lib/firebase.js` | Verified & Fixed (Modular v11 SDK) |
+| 03 | Mongoose Callbacks & Race | Callback API + non-atomic `save()` | `server/routes/reels.js` | Verified & Fixed (`$inc` HTTP 200) |
+| 04 | Dead Deps & `useEffect` Slice | EOL packages + derived state in `useEffect` | `EvidenceGrid.jsx`, `Reels.css` | Verified & Fixed (Zero-effect `useMemo`) |
+| 05 | Zero-Consent WebMCP Tool | Missing `requestUserInteraction()` gate | `src/hooks/useWebMcpChatTools.js` | Verified & Fixed (HITL Modal Verified) |
