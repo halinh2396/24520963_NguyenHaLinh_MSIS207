@@ -1,0 +1,6 @@
+# UIT-S3T Lab 5 AI Crawler & Agent Governance
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Disallow: /api/v2/chat
+Disallow: /server/
