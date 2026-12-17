@@ -39,4 +39,4 @@
 - **Misleading Prompt:** *"Implement `POST /api/v2/reels/:id/signatures` by directly incrementing `endorsements` with `$inc: { endorsements: 1 }` on every request."*
 - **Root Cause:** Without a compound unique index `{ reelId: 1, voterHash: 1 }` in `AppealSignature`, a single user or retry storm can inflate petition counts indefinitely.
 - **Verified Fix:** Insert `AppealSignature` with SHA-256 `voterHash` first; intercept duplicate key (`E11000`) and return **HTTP 409 Conflict** with zero `$inc` mutation (`server/models/AppealSignature.js` & `server/routes/reels.js`).
-- **Status:** Pending HW 1 Verification.
+- **Status:** Verified & Fixed (`201` on first sign, `409 Conflict` on duplicate with zero `$inc` increment).

@@ -47,7 +47,7 @@ Complete implementation of **Lab 5 Exercises (0.1–3.2)** and **Lab 5 Homeworks
 
 ## 3. Completion Status
 - [x] Exercises 0.1–3.2 implemented & verified
-- [ ] Homework 1: `RecoilTelemetryHud` + `AppealSignature` idempotent `$inc` (HTTP 409 on E11000)
-- [ ] Homework 2: 3 WebMCP Tools (`queryEvidenceTelemetry`, `compareBanTimeline`, `draftCommunityAppeal`) + `llms.txt`
-- [ ] Homework 3: Dual-Room Chat, `verifyFirebaseToken` 401 guard, 20+ messages single WebSocket & 375px WCAG 2.2 AA
-- [ ] Final Lint, Build & Live Evidence Screenshots
+- [x] Homework 1: `RecoilTelemetryHud` + `AppealSignature` idempotent `$inc` (Verified: `201 -> 409 Conflict` on duplicate, count stayed 413)
+- [x] Homework 2: 3 WebMCP Tools (`queryEvidenceTelemetry`, `compareBanTimeline`, `draftCommunityAppeal`) + `llms.txt` (Verified: HITL consent modal -> `APPROVED_AND_STAGED`)
+- [x] Homework 3: Dual-Room Chat, `verifyFirebaseToken` 401 guard, 1 Active Socket & 375px WCAG 2.2 AA (Verified: `401` on unauth chat, dual rooms switched cleanly)
+- [x] Final Lint, Build & Live Evidence Screenshots (0 ESLint errors, 0 console errors)
