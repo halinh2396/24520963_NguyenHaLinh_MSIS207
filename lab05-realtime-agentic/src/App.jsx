@@ -9,6 +9,7 @@ import { ChatWorkspace } from './components/ChatWorkspace';
 import { WebMcpPanel } from './components/WebMcpPanel';
 import { useEvidenceMcp } from './hooks/useEvidenceMcp';
 import { useWebMcpChatTools } from './hooks/useWebMcpChatTools';
+import { useWebMcpCopilot } from './hooks/useWebMcpCopilot';
 import { ensureWebMcpPolyfill, setWebMcpInteractionHandler } from './lib/webmcpPolyfill';
 import './styles/App.css';
 
@@ -26,6 +27,7 @@ function DashboardShell() {
   const dispatch = useAppDispatch();
 
   useEvidenceMcp();
+  useWebMcpCopilot();
 
   // Wire Human-in-the-Loop consent modal to navigator.modelContext.requestUserInteraction
   useEffect(() => {

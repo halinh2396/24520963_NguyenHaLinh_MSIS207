@@ -1,9 +1,8 @@
-# Project: UIT-S3T Evidence Telemetry System (Lab 5)
+# Project: UIT-S3T Evidence Telemetry System (Lab 5 Exercises & Homeworks 1-3)
 # Author: Nguyễn Hà Linh — MSSV: 24520963 (UIT - VNUHCM, MSIS207)
-# Purpose: High-frequency 60fps handcam review, #JusticeForHimassTanVuu archive & Agentic WebMCP Copilot
+# Purpose: 60fps Handcam POV Archive, Agentic WebMCP Copilot & Multi-Room Real-Time Chat
 
-AGENT CONTRACT: Root-level directory providing human-readable and agent-parsable
-system metadata for autonomous browser discovery (W3C WebMCP 2026).
+AGENT CONTRACT: Root-level machine-readable directory for autonomous browser discovery (W3C WebMCP 2026).
 
 # Verified Endpoints:
 GET /api/v2/reels
@@ -12,17 +11,20 @@ Fetch paginated 60fps handcam reels collection with verified telemetry.
 GET /api/v2/reels/:id/telemetry
 Sub-second recoil tracking data (fps, verticalRecoilDeg, syncOffsetMs, endorsements).
 
-PATCH /api/v2/reels/:id/endorse
-Atomic MongoDB $inc endorsement counter (concurrency-safe).
+POST /api/v2/reels/:id/signatures
+Idempotent petition endorsement with compound unique index (returns HTTP 409 on E11000).
 
 POST /api/v2/chat
-Post authenticated message to room-appeal-hub or room-hen-ho (requires Firebase Bearer token).
+Post authenticated message to room-appeal-hub or room-hen-ho (requires Firebase Bearer token, HTTP 401 on invalid).
 
 # Registered WebMCP Tools (navigator.modelContext):
 - searchEvidenceClips (readOnlyHint: true) — Query FPS telemetry and handcam clips by player.
-- sendSupportMessage (readOnlyHint: false) — Post verified appeal message; REQUIRES Human-in-the-Loop consent.
+- queryEvidenceTelemetry (readOnlyHint: true) — Returns fps stability, recoil angle & desync metrics.
+- compareBanTimeline (readOnlyHint: true) — Compares official ban log timestamps vs 60fps handcam POV.
+- draftCommunityAppeal (readOnlyHint: false) — Stages appeal payload; REQUIRES client.requestUserInteraction().
+- sendSupportMessage (readOnlyHint: false) — Posts verified appeal message; REQUIRES client.requestUserInteraction().
 
 # Safety Policies:
-- Mutation Restriction: All state-mutating tools MUST call client.requestUserInteraction() prior to execution.
+- Mutation Restriction: All mutating tools MUST call client.requestUserInteraction() before committing state changes.
 - Read Autonomous: Read-only tools execute autonomously within rate limits (100 req/min).
-- Auth Boundary: Unauthenticated chat writes are rejected with HTTP 401 Unauthorized.
+- Prompt-Injection Defense: Untrusted chat payloads are sanitized and never auto-trigger mutating tools.

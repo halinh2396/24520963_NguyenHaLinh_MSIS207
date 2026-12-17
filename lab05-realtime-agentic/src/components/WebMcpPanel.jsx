@@ -3,8 +3,9 @@ import { Bot, CheckCircle2, FileText, Play, ShieldAlert, XCircle } from 'lucide-
 import { useAppState } from '../context/appContexts';
 
 export function WebMcpPanel() {
-  const { mcpLogs } = useAppState();
+  const { mcpLogs, evidenceList } = useAppState();
   const [playerQuery, setPlayerQuery] = useState('Himass');
+  const [selectedReelId, setSelectedReelId] = useState(evidenceList[0]?._id || '');
   const [roomTarget, setRoomTarget] = useState('appeal-hub');
   const [appealText, setAppealText] = useState(
     'Verified 60fps handcam POV & 0ms sync offset for #JusticeForHimassTanVuu (Auditor: Nguyễn Hà Linh - 24520963).'
@@ -12,25 +13,10 @@ export function WebMcpPanel() {
   const [toolOutput, setToolOutput] = useState(null);
   const [toolError, setToolError] = useState('');
 
-  const runReadOnlyTool = async () => {
+  const invokeTool = async (name, params) => {
     setToolError('');
     try {
-      const res = await navigator.modelContext.invokeTool('searchEvidenceClips', {
-        player: playerQuery,
-      });
-      setToolOutput(res);
-    } catch (err) {
-      setToolError(err.message);
-    }
-  };
-
-  const runMutatingTool = async () => {
-    setToolError('');
-    try {
-      const res = await navigator.modelContext.invokeTool('sendSupportMessage', {
-        roomId: roomTarget,
-        messageContent: appealText,
-      });
+      const res = await navigator.modelContext.invokeTool(name, params);
       setToolOutput(res);
     } catch (err) {
       setToolError(err.message);
@@ -44,13 +30,13 @@ export function WebMcpPanel() {
           <header className="webmcp-card-header">
             <Bot size={20} aria-hidden="true" />
             <div>
-              <h2>Exercise 3.1: Read-Only Tool (`searchEvidenceClips`)</h2>
-              <p>Registered with `readOnlyHint: true` — executes autonomously.</p>
+              <h2>Read-Only Tools (Ex 3.1 & HW 2)</h2>
+              <p>`readOnlyHint: true` — autonomous inspection without mutations.</p>
             </div>
           </header>
 
           <div className="webmcp-form-row">
-            <label htmlFor="mcp-player-select">Player Filter</label>
+            <label htmlFor="mcp-player-select">Player Filter (`searchEvidenceClips`)</label>
             <select
               id="mcp-player-select"
               value={playerQuery}
@@ -62,18 +48,55 @@ export function WebMcpPanel() {
             </select>
           </div>
 
-          <button type="button" className="btn-primary touch-target" onClick={runReadOnlyTool}>
-            <Play size={16} aria-hidden="true" />
-            <span>Invoke searchEvidenceClips</span>
-          </button>
+          <div className="webmcp-form-row">
+            <label htmlFor="mcp-reel-select">Target Reel (`queryEvidenceTelemetry` / `compareBanTimeline`)</label>
+            <select
+              id="mcp-reel-select"
+              value={selectedReelId}
+              onChange={(e) => setSelectedReelId(e.target.value)}
+            >
+              {evidenceList.map((r) => (
+                <option key={r._id} value={r._id}>
+                  {r.player} — {r.stage} ({r.fps}fps)
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="consent-actions" style={{ justifyContent: 'flex-start', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="btn-primary touch-target"
+              onClick={() => invokeTool('searchEvidenceClips', { player: playerQuery })}
+            >
+              <Play size={16} aria-hidden="true" />
+              <span>searchEvidenceClips</span>
+            </button>
+            <button
+              type="button"
+              className="btn-secondary touch-target"
+              onClick={() => invokeTool('queryEvidenceTelemetry', { reelId: selectedReelId })}
+            >
+              <Play size={16} aria-hidden="true" />
+              <span>queryEvidenceTelemetry</span>
+            </button>
+            <button
+              type="button"
+              className="btn-secondary touch-target"
+              onClick={() => invokeTool('compareBanTimeline', { reelId: selectedReelId })}
+            >
+              <Play size={16} aria-hidden="true" />
+              <span>compareBanTimeline</span>
+            </button>
+          </div>
         </article>
 
         <article className="webmcp-card">
           <header className="webmcp-card-header">
             <ShieldAlert size={20} aria-hidden="true" />
             <div>
-              <h2>Exercise 3.2: Mutating Tool (`sendSupportMessage`)</h2>
-              <p>Enforces `client.requestUserInteraction()` Human-in-the-Loop consent.</p>
+              <h2>Mutating Tools with HITL Consent (Ex 3.2 & HW 2)</h2>
+              <p>Enforces `client.requestUserInteraction()` before any state mutation.</p>
             </div>
           </header>
 
@@ -90,7 +113,7 @@ export function WebMcpPanel() {
           </div>
 
           <div className="webmcp-form-row">
-            <label htmlFor="mcp-appeal-text">Appeal Message</label>
+            <label htmlFor="mcp-appeal-text">Appeal Message / Verified Summary</label>
             <textarea
               id="mcp-appeal-text"
               rows={3}
@@ -99,10 +122,34 @@ export function WebMcpPanel() {
             />
           </div>
 
-          <button type="button" className="btn-primary touch-target" onClick={runMutatingTool}>
-            <ShieldAlert size={16} aria-hidden="true" />
-            <span>Invoke sendSupportMessage (HITL)</span>
-          </button>
+          <div className="consent-actions" style={{ justifyContent: 'flex-start', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="btn-primary touch-target"
+              onClick={() =>
+                invokeTool('draftCommunityAppeal', {
+                  reelId: selectedReelId,
+                  verifiedSummary: appealText,
+                })
+              }
+            >
+              <ShieldAlert size={16} aria-hidden="true" />
+              <span>draftCommunityAppeal (HITL)</span>
+            </button>
+            <button
+              type="button"
+              className="btn-secondary touch-target"
+              onClick={() =>
+                invokeTool('sendSupportMessage', {
+                  roomId: roomTarget,
+                  messageContent: appealText,
+                })
+              }
+            >
+              <ShieldAlert size={16} aria-hidden="true" />
+              <span>sendSupportMessage (HITL)</span>
+            </button>
+          </div>
         </article>
       </div>
 
