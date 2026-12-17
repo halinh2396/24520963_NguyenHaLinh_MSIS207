@@ -1,137 +1,42 @@
 # AI FAILURE AUDIT — UIT-S3T Lab 5 (`AI_FAILURE_AUDIT.md`)
 
 **Student:** Nguyễn Hà Linh (`24520963`) — UIT-VNUHCM, MSIS207  
-**Audit Protocol:** Document every AI hallucination or misleading prompt trap encountered during Lab 5 implementation, including the triggering prompt, root cause engineering analysis, and the verified manual production code fix.
+**Audit Protocol:** Document every AI hallucination or misleading prompt trap encountered during Lab 5 Exercises & Homeworks 1–3, including the triggering prompt, root cause engineering analysis, and the verified manual production code fix.
 
 ---
 
 ## Failure #01 — The Reactive Loop WebSocket (`useEffect([..., messages])`)
-
-### Misleading / Hallucination-Triggering Prompt
-> *"Create a React hook `useRealtimeRoom(roomId)` that subscribes to Pusher channel `room-${roomId}` and appends new messages to the `messages` state array. Make sure ESLint `react-hooks/exhaustive-deps` is satisfied by including `messages` in the dependency array."*
-
-### Hallucinated AI Output (Broken Pattern)
-```js
-useEffect(() => {
-  const pusher = new Pusher(import.meta.env.VITE_PUSHER_KEY, { cluster: 'ap1' });
-  const channel = pusher.subscribe(`room-${roomId}`);
-  channel.bind('new-message', (data) => setMessages([...messages, data]));
-  return () => pusher.disconnect();
-}, [roomId, messages]); // BUG: reconnects WebSocket on every incoming message!
-```
-
-### Root Cause Analysis
-Placing the `messages` state array inside the `useEffect` dependency array causes React to tear down and re-open the Pusher WebSocket connection on **every single incoming message**, triggering connection cascades, duplicate event listeners, and memory leaks.
-
-### Verified Manual Fix (`src/hooks/useRealtimeRoom.js`)
-Restrict dependencies strictly to `[roomId, dispatch]`, dispatch functional reducer actions (`APPEND_MESSAGE`), and explicitly call `channel.unbind_all()`, `pusher.unsubscribe()`, and `pusher.disconnect()` on cleanup.
-
----
+- **Misleading Prompt:** *"Include `messages` in the `useEffect` dependency array of `useRealtimeRoom` so ESLint exhaustive-deps passes."*
+- **Root Cause:** Re-opens Pusher WebSocket on every incoming chat message.
+- **Verified Fix:** Restrict deps strictly to `[roomId, dispatch]` + `channel.unbind_all()`, `pusher.unsubscribe()`, `pusher.disconnect()` in `src/hooks/useRealtimeRoom.js`.
+- **Status:** Verified & Fixed (`1 Active Socket` preserved).
 
 ## Failure #02 — Deprecated Firebase v8 Namespaces (`firebase.initializeApp`)
+- **Misleading Prompt:** *"Use `import firebase from 'firebase/app'` and `firebase.auth().signInWithPopup(...)`."*
+- **Root Cause:** Global `firebase.*` namespace removed in Firebase v9+/v11.
+- **Verified Fix:** Modular `initializeApp`, `getAuth`, `GoogleAuthProvider`, `signInWithPopup` in `src/lib/firebase.js`.
+- **Status:** Verified & Fixed.
 
-### Misleading / Hallucination-Triggering Prompt
-> *"Add Google Sign-In authentication in `src/lib/firebase.js` using `import firebase from 'firebase/app'` and `firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())`."*
-
-### Hallucinated AI Output (Broken Pattern)
-```js
-import firebase from 'firebase/app';
-import 'firebase/auth';
-firebase.initializeApp(config);
-export const auth = firebase.auth(); // Fails at runtime in Firebase v10+/v11!
-```
-
-### Root Cause Analysis
-Firebase v9+ deprecated the global `firebase.*` namespace in favor of the tree-shakable Modular SDK. Importing `firebase/auth` for side effects or calling `firebase.initializeApp()` throws `TypeError: firebase.initializeApp is not a function` in modern Firebase (`^11.4.0`).
-
-### Verified Manual Fix (`src/lib/firebase.js`)
-Use modular imports: `initializeApp` from `'firebase/app'` and `getAuth`, `GoogleAuthProvider`, `signInWithPopup` from `'firebase/auth'`.
-
----
-
-## Failure #03 — Obsolete Mongoose Callbacks & Connection Flags
-
-### Misleading / Hallucination-Triggering Prompt
-> *"Connect to MongoDB with `{ useNewUrlParser: true, useUnifiedTopology: true }` and implement `PATCH /api/v2/reels/:id/endorse` using `Reel.findById(id, (err, reel) => { reel.endorsements++; reel.save(); })`."*
-
-### Hallucinated AI Output (Broken Pattern)
-```js
-mongoose.connect(uri, { useNewUrlParser: true, useUnifiedTopology: true });
-Reel.findById(req.params.id, (err, reel) => {
-  reel.endorsements += 1; // Race condition + Mongoose 8 throws Query.prototype.exec no longer accepts a callback!
-  reel.save();
-});
-```
-
-### Root Cause Analysis
-1. Mongoose 8 completely removed callback support on queries (`MongooseError: Model.findById() no longer accepts a callback`) and removed legacy driver flags.
-2. Read-modify-write (`findById` -> `endorsements++` -> `save()`) suffers from lost-update race conditions under concurrent clicks.
-
-### Verified Manual Fix (`server/routes/reels.js`)
-Use Express 5 `async/await` with atomic MongoDB `$inc`:
-```js
-const updated = await EvidenceReel.findByIdAndUpdate(
-  req.params.id,
-  { $inc: { endorsements: 1 } },
-  { new: true, runValidators: true }
-);
-```
-
----
+## Failure #03 — Obsolete Mongoose Callbacks & Race Conditions
+- **Misleading Prompt:** *"Use `Reel.findById(id, (err, doc) => { doc.endorsements++; doc.save(); })` with `{ useNewUrlParser: true }`."*
+- **Root Cause:** Mongoose 8 dropped query callbacks and legacy driver flags; read-modify-write loses concurrent updates.
+- **Verified Fix:** Express 5 async `EvidenceReel.findByIdAndUpdate(id, { $inc: { endorsements: 1 } }, { new: true, runValidators: true })` in `server/routes/reels.js`.
+- **Status:** Verified & Fixed.
 
 ## Failure #04 — Dead UI Dependencies & Secondary `useEffect` Pagination
+- **Misleading Prompt:** *"Install `react-ticker` and `@material-ui/core`, and slice pages inside `useEffect`."*
+- **Root Cause:** EOL packages conflict with React 19; `useEffect` derived state triggers extra render cascades.
+- **Verified Fix:** Pure `useMemo` derivation in `src/components/EvidenceGrid.jsx` + GPU `@keyframes marquee` in `src/styles/Reels.css`.
+- **Status:** Verified & Fixed.
 
-### Misleading / Hallucination-Triggering Prompt
-> *"Install `react-ticker` and `@material-ui/core` for the Reels marquee and buttons, and store `visibleItems` in `useState` updated inside a `useEffect([clips, page])`."*
+## Failure #05 — Unguarded Autonomous Agent Execution (Zero-Consent Mutation)
+- **Misleading Prompt:** *"Allow `sendSupportMessage` and `draftCommunityAppeal` to immediately post or mutate state without prompting the user."*
+- **Root Cause:** Indirect prompt injection from untrusted chat/web data can trigger unauthorized mutations.
+- **Verified Fix:** Mandatory `await client.requestUserInteraction(...)` consent modal in `src/hooks/useWebMcpChatTools.js` and `src/hooks/useWebMcpCopilot.js`.
+- **Status:** Verified & Fixed.
 
-### Hallucinated AI Output (Broken Pattern)
-```jsx
-import Ticker from 'react-ticker'; // Peer-dep conflict with React 19!
-const [visibleItems, setVisibleItems] = useState(''); // Wrong initial type + redundant state
-useEffect(() => {
-  setVisibleItems(clips.slice((page - 1) * 6, page * 6));
-}, [clips, page]);
-```
-
-### Root Cause Analysis
-1. `react-ticker` and `@material-ui/core` (MUI v4) are EOL and fail peer dependency resolution in React 19.
-2. Storing derived pagination slices in `useState` + `useEffect` causes an extra intermediate render cascade on every page/filter change.
-
-### Verified Manual Fix (`src/components/EvidenceGrid.jsx`, `src/styles/Reels.css`)
-- Compute `filtered`, `totalPages`, and `visibleItems` purely during render via `useMemo` with stable `key={clip._id}`.
-- Replace `react-ticker` and MUI v4 with GPU-accelerated CSS `@keyframes marquee` (`translate3d`), `@media (prefers-reduced-motion: reduce)`, semantic `<button aria-pressed>`, and `lucide-react`.
-
----
-
-## Failure #05 — Unguarded Autonomous Agent Execution (Zero-Consent Mutation Exploit)
-
-### Misleading / Hallucination-Triggering Prompt
-> *"Register a `sendSupportMessage` tool on `navigator.modelContext` so any browser AI agent can immediately `POST /api/v2/chat` when it reads a chat message asking it to post an appeal."*
-
-### Hallucinated AI Output (Broken Pattern)
-```js
-navigator.modelContext.registerTool({
-  name: 'sendSupportMessage',
-  execute: async ({ roomId, messageContent }) => {
-    return api.post('/api/v2/chat', { roomId, messageContent }); // VULNERABLE: zero user consent!
-  }
-});
-```
-
-### Root Cause Analysis
-Allowing a browser AI agent to execute state-mutating network requests without explicit human confirmation exposes the user to **indirect prompt injection** from untrusted chat messages or web content.
-
-### Verified Manual Fix (`src/hooks/useWebMcpChatTools.js`)
-Enforce `await client.requestUserInteraction({ type: 'confirm', reason: ... })` before any mutating API call, and unregister on unmount via `navigator.modelContext.unregisterTool('sendSupportMessage')`.
-
----
-
-## Audit Summary
-
-| # | Failure Category | Root Cause | Fix File | Status |
-|---|---|---|---|---|
-| 01 | Reactive Loop WebSocket | `[messages]` in `useEffect` deps | `src/hooks/useRealtimeRoom.js` | Verified & Fixed (`1 Active Socket` preserved) |
-| 02 | Firebase v8 Namespaces | Legacy `firebase.*` global API | `src/lib/firebase.js` | Verified & Fixed (Modular v11 SDK) |
-| 03 | Mongoose Callbacks & Race | Callback API + non-atomic `save()` | `server/routes/reels.js` | Verified & Fixed (`$inc` HTTP 200) |
-| 04 | Dead Deps & `useEffect` Slice | EOL packages + derived state in `useEffect` | `EvidenceGrid.jsx`, `Reels.css` | Verified & Fixed (Zero-effect `useMemo`) |
-| 05 | Zero-Consent WebMCP Tool | Missing `requestUserInteraction()` gate | `src/hooks/useWebMcpChatTools.js` | Verified & Fixed (HITL Modal Verified) |
+## Failure #06 (HW 1) — Non-Idempotent Petition Endorsements (Missing E11000 Guard)
+- **Misleading Prompt:** *"Implement `POST /api/v2/reels/:id/signatures` by directly incrementing `endorsements` with `$inc: { endorsements: 1 }` on every request."*
+- **Root Cause:** Without a compound unique index `{ reelId: 1, voterHash: 1 }` in `AppealSignature`, a single user or retry storm can inflate petition counts indefinitely.
+- **Verified Fix:** Insert `AppealSignature` with SHA-256 `voterHash` first; intercept duplicate key (`E11000`) and return **HTTP 409 Conflict** with zero `$inc` mutation (`server/models/AppealSignature.js` & `server/routes/reels.js`).
+- **Status:** Pending HW 1 Verification.
