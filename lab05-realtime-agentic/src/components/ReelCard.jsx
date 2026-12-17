@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Award, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { Award, Check, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { RecoilTelemetryHud } from './RecoilTelemetryHud';
 
 /**
- * Exercise 1.1: 60fps Vertical ReelCard with IntersectionObserver({ threshold: 0.75 }),
- * guarded video.play().catch(), offscreen pause(), and WCAG 2.2 AA semantic controls.
+ * Exercise 1.1 & Homework 1: 60fps Vertical ReelCard with IntersectionObserver({ threshold: 0.75 }),
+ * RecoilTelemetryHud overlay, and idempotent signature petition button.
  */
 export function ReelCard({ reel, onEndorse }) {
   const containerRef = useRef(null);
@@ -11,6 +12,8 @@ export function ReelCard({ reel, onEndorse }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [isEndorsing, setIsEndorsing] = useState(false);
+  const [zone, setZone] = useState('SEA-VN');
+  const [signatureStatus, setSignatureStatus] = useState('');
 
   useEffect(() => {
     const videoEl = videoRef.current;
@@ -24,7 +27,6 @@ export function ReelCard({ reel, onEndorse }) {
             .play()
             .then(() => setIsPlaying(true))
             .catch(() => {
-              // Autoplay blocked: fallback to muted and retry
               videoEl.muted = true;
               setIsMuted(true);
               videoEl.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
@@ -71,8 +73,31 @@ export function ReelCard({ reel, onEndorse }) {
     }
   };
 
-  const badgeState =
-    reel.fps >= 59.4 ? 'NOMINAL' : reel.fps >= 55 ? 'MARGINAL' : 'DESYNC';
+  const handleSignPetition = async () => {
+    setIsEndorsing(true);
+    try {
+      const res = await fetch(`/api/v2/reels/${reel._id}/signatures`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-student-uid': '24520963',
+        },
+        body: JSON.stringify({ voterUid: '24520963' }),
+      });
+      if (res.status === 409) {
+        setSignatureStatus('409: Already Signed');
+        return;
+      }
+      if (res.ok) {
+        setSignatureStatus('Signed (201)');
+        await onEndorse(reel._id, { skipNetwork: true, updated: await res.json() });
+      }
+    } catch {
+      setSignatureStatus('Offline Demo');
+    } finally {
+      setIsEndorsing(false);
+    }
+  };
 
   return (
     <article ref={containerRef} className="reel-card" aria-label={reel.title}>
@@ -88,10 +113,24 @@ export function ReelCard({ reel, onEndorse }) {
 
       <div className="reel-overlay">
         <div className="reel-hud-top">
-          <span className={`telemetry-badge badge-${badgeState.toLowerCase()}`}>
-            {badgeState} · {reel.fps.toFixed(1)} FPS
-          </span>
-          <span className="reel-stage-pill">{reel.stage}</span>
+          <RecoilTelemetryHud telemetry={reel} zone={zone} />
+
+          <div className="reel-hud-top-right">
+            <label className="sr-only" htmlFor={`zone-${reel._id}`}>
+              Server Zone
+            </label>
+            <select
+              id={`zone-${reel._id}`}
+              className="zone-select"
+              value={zone}
+              onChange={(e) => setZone(e.target.value)}
+            >
+              <option value="SEA-VN">SEA-VN</option>
+              <option value="APAC">APAC</option>
+              <option value="KR-JP">KR-JP</option>
+            </select>
+            <span className="reel-stage-pill">{reel.stage}</span>
+          </div>
         </div>
 
         <div className="reel-hud-bottom">
@@ -144,6 +183,17 @@ export function ReelCard({ reel, onEndorse }) {
             >
               <Award size={20} aria-hidden="true" />
               <span>{reel.endorsements}</span>
+            </button>
+
+            <button
+              type="button"
+              className="reel-action-btn touch-target"
+              disabled={isEndorsing}
+              onClick={handleSignPetition}
+              aria-label={`Sign idempotent petition for ${reel.title}`}
+            >
+              <Check size={18} aria-hidden="true" />
+              <span>{signatureStatus || 'Sign'}</span>
             </button>
           </div>
         </div>

@@ -55,6 +55,39 @@
   flex-wrap: wrap;
 }
 
+.hud-overlay-canvas {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.65rem;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  font-size: 0.78rem;
+}
+
+.hud-metric {
+  color: #e2e8f0;
+}
+
+.reel-hud-top-right {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.zone-select {
+  min-height: 36px;
+  padding: 0.2rem 0.45rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.88);
+  color: #f8fafc;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
 .reel-stage-pill {
   font-size: 0.75rem;
   font-weight: 600;

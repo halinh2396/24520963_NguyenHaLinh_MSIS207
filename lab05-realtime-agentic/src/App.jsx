@@ -45,7 +45,14 @@ function DashboardShell() {
   }, [dispatch]);
 
   const handleEndorseReel = useCallback(
-    async (id) => {
+    async (id, options = {}) => {
+      if (options.skipNetwork && options.updated) {
+        dispatch({
+          type: 'UPDATE_ENDORSEMENT',
+          payload: { id, endorsements: options.updated.endorsements },
+        });
+        return;
+      }
       try {
         const res = await fetch(`/api/v2/reels/${id}/endorse`, {
           method: 'PATCH',
