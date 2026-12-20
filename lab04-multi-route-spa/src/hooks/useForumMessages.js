@@ -3,16 +3,16 @@ import { useCallback, useEffect, useState } from 'react'
 const API_BASE = import.meta.env.VITE_API_BASE || ''
 
 export function useForumMessages(forumId) {
-  const [messages, setMessages] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
+  const [state, setState] = useState({
+    loadedForum: null,
+    messages: [],
+    error: null,
+  })
 
   useEffect(() => {
     if (!forumId) return undefined
 
     const controller = new AbortController()
-    setLoading(true)
-    setError(null)
 
     async function loadMessages() {
       try {
@@ -24,15 +24,19 @@ export function useForumMessages(forumId) {
         }
         const data = await res.json()
         if (!controller.signal.aborted) {
-          setMessages(Array.isArray(data.messages) ? data.messages : [])
+          setState({
+            loadedForum: forumId,
+            messages: Array.isArray(data.messages) ? data.messages : [],
+            error: null,
+          })
         }
       } catch (err) {
         if (!controller.signal.aborted && err.name !== 'AbortError') {
-          setError(err.message || 'Lỗi kết nối máy chủ')
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setLoading(false)
+          setState({
+            loadedForum: forumId,
+            messages: [],
+            error: err.message || 'Lỗi kết nối máy chủ',
+          })
         }
       }
     }
@@ -58,11 +62,20 @@ export function useForumMessages(forumId) {
       }
 
       const created = await res.json()
-      setMessages((prev) => [...prev, created])
+      setState((prev) => ({
+        ...prev,
+        messages: [...prev.messages, created],
+      }))
       return created
     },
     [forumId],
   )
 
-  return { messages, loading, error, postMessage }
+  const loading = Boolean(forumId) && state.loadedForum !== forumId
+  return {
+    messages: state.messages,
+    loading,
+    error: state.error,
+    postMessage,
+  }
 }

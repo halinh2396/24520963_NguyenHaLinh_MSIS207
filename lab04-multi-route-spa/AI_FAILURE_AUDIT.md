@@ -1,33 +1,30 @@
 # AI Failure & Bug Audit Log — Lab 4
 
 - **Sinh viên:** Nguyễn Hà Linh (`24520963`)
-- **Mục đích:** Ghi nhận các bẫy code do AI sinh ra (Slide 29) và các lỗi thực tế phát hiện trong slide/quá trình triển khai để phòng tránh và kiểm chứng.
+- **Môn học:** MSIS207 — Phát triển ứng dụng web
+- **Mục đích:** Tổng hợp toàn bộ các bẫy code do AI sinh ra (Slide 29), lỗi trong slide bài giảng và cách phòng tránh/khắc phục đã được kiểm chứng bằng Vitest, ESLint và `vite build` trong `lab04-multi-route-spa/`.
 
 ---
 
-## 1. Danh sách Bẫy AI & Lỗi đã nhận diện từ Slide
+## 1. Bảng Audit các Bẫy AI & Lỗi Slide đã khắc phục
 
-| ID | Vị trí / Thành phần | Mô tả lỗi / Bẫy AI | Tác hại | Cách khắc phục chuẩn | Trạng thái |
+| ID | Thành phần / Slide | Bẫy AI / Lỗi gốc | Tác hại | Giải pháp đã áp dụng & Kiểm chứng | Trạng thái |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **AUD-01** | `InputField` component | Thiếu `{...props}` spreading trên `<input>` (Slide) | Không truyền được `placeholder`, `required`, `disabled`, `aria-*`, `onBlur`, `type` từ component cha | Luôn nhận `...props` và spread `<input id={id} {...props} />` | Tracked |
-| **AUD-02** | `server/index.js` (`server.js`) | Thiếu `app.use(express.json())` trước khi định nghĩa route `POST` | `req.body` bị `undefined` khi client gửi JSON payload | Khai báo `app.use(express.json())` ngay sau `cors()` | Tracked |
-| **AUD-03** | HW1 `<dialog>` Gallery | Đóng modal gọi `setSearchParams({})` | Xóa sạch toàn bộ query params (`category`, `q`, `page`) đang lọc trên URL | Copy `searchParams` hiện tại (`const next = new URLSearchParams(searchParams)`), chỉ `next.delete('item')`, rồi `setSearchParams(next)` | Tracked |
-| **AUD-04** | HW2 `SwipeDeck` | Thiếu guard kiểm tra `startPos` (`startPos === null` / chưa `pointerdown`) khi `pointermove` hoặc `pointerup` | Gây lỗi `Cannot read properties of null` hoặc tính sai delta `dx` khi rê chuột bình thường | Guard `if (!startPos) return;` ở đầu `handlePointerMove` và `handlePointerUp` | Tracked |
-| **AUD-05** | React Router v5 Legacy (Slide 29) | AI sinh `<Switch>`, `<Redirect>`, `exact`, `activeClassName` | Crash hoặc không hoạt động trên `react-router` v7 | Dùng `<Routes>`, `<Route>`, `<Navigate replace />`, `<NavLink className={({ isActive }) => ...}>` | Tracked |
-| **AUD-06** | `useEffect` Fetch Race Condition | AI dùng boolean `let didCancel = false` thay vì `AbortController` | Không hủy HTTP request đang chạy khi unmount hoặc đổi `:forum`, gây memory leak / warning | Dùng `const controller = new AbortController()`, truyền `signal: controller.signal` vào `fetch`, gọi `controller.abort()` trong cleanup | Tracked |
-| **AUD-07** | Mongoose 5 Legacy & Hardcoded URI | AI viết `mongoose.connect('mongodb://localhost:27017/...', { useNewUrlParser: true, useUnifiedTopology: true })` | Mongoose 8 báo lỗi deprecated options và lộ/hardcode connection string | Dùng `mongoose.connect(process.env.MONGODB_URI)` với `dotenv` | Tracked |
-| **AUD-08** | React 19 `defaultProps` & a11y | AI dùng `Component.defaultProps` hoặc `<button><Icon /></button>` thiếu `aria-label` | React 19 bỏ `defaultProps` cho function component; icon button vi phạm accessibility | Dùng ES6 default parameters và thêm `aria-label` cho mọi icon-only button | Tracked |
+| **AUD-01** | **React Router v5 vs v7** (`App.jsx`, `PeopleLayout.jsx`) | AI sinh `<Switch>`, `<Redirect>`, `exact`, `activeClassName` theo v5 | Crash hoặc mất active styling trên `react-router` v7 | Dùng `<Routes>`, `<Route>`, `<Navigate replace />`, `<NavLink className={({ isActive }) => ...}>` và `<Outlet />`. Kiểm chứng qua `People.test.jsx` (3/3 pass). | Resolved |
+| **AUD-02** | **`useEffect` validation waterfall** (`SimpleForm.jsx`, `FairPlayAppealPortal.jsx`) | Dùng `useEffect` để validate form hoặc tính `isValid` | Gây thêm 1 render thừa (waterfall) và trễ trạng thái disabled của nút submit | Tính `errors` và `isValid` đồng bộ trực tiếp trong render pass (zero `useEffect`). Kiểm chứng qua `SimpleForm.test.jsx`. | Resolved |
+| **AUD-03** | **`InputField` trên Slide 24** (`InputField.jsx`) | Thiếu `{...props}` spreading trên `<input>` | Component cha không truyền được `value`, `onChange`, `type`, `placeholder`, `disabled` | Spread đầy đủ `{...props}` vào `<input id={inputId} ... {...props} />` kèm `useId()`, `aria-invalid`, `aria-describedby`, `role="alert"`. Kiểm chứng qua `SimpleForm.test.jsx`. | Resolved |
+| **AUD-04** | **`server.js` trên Slide 26** (`server/server.js`) | Thiếu `app.use(express.json())` và lệch route `/api/forums` vs `/api/messages` | `req.body` bị `undefined` khi `POST`, frontend gọi sai endpoint gây 404 | Thêm `app.use(express.json())` ngay sau `cors()` và chốt API contract thống nhất `/api/messages/:forum` trong `project-rules.md`, `server.js`, `useForumMessages.js`. | Resolved |
+| **AUD-05** | **`didCancel` boolean vs `AbortController`** (`useForumMessages.js`) | Dùng `let didCancel = false` trong `useEffect` | Không hủy HTTP request đang bay khi unmount hoặc đổi `forumId` | Dùng `new AbortController()`, truyền `signal: controller.signal` vào `fetch`, guard `if (!controller.signal.aborted)` trong `try`, `catch`, `finally` và gọi `controller.abort()` trong cleanup. Kiểm chứng qua `useForumMessages.test.js` (2/2 pass). | Resolved |
+| **AUD-06** | **`PhotoGalleryLayout` `<dialog>`** (`PhotoGalleryLayout.jsx`, Slide 29) | Đóng modal gọi `setSearchParams({})` và gọi `showModal()` không guard `open` | Mất sạch `category` filter trên URL khi đóng ảnh; lỗi `InvalidStateError` nếu dialog đã mở | Clone `new URLSearchParams(searchParams)`, chỉ `next.delete('photoId')` để giữ nguyên `category`; kiểm tra `!dialog.open` trước `showModal()`. Kiểm chứng qua `PhotoGalleryLayout.test.jsx` (2/2 pass). | Resolved |
+| **AUD-07** | **`SwipeDeck` `startPos` & state** (`SwipeDeck.jsx`, Slide 30) | Thiếu guard `if (!startPos) return;` ở `handlePointerUp` và tách rời `score`/`currentIndex` khỏi `history` | Lỗi null reference khi `pointerUp` không có `pointerDown`; lệch điểm khi Undo | Guard `if (!startPos) return;` + `setStartPos(null)`; dùng `history` làm single source of truth (`currentIndex = history.length`, `score = history.reduce(...)`). Kiểm chứng qua `SwipeDeck.test.jsx` (2/2 pass). | Resolved |
+| **AUD-08** | **`useAppealSlaTimer` tab-drift** (`useAppealSlaTimer.js`, Slide 32) | Đếm lùi mù `setRemaining(r => r - 1)` mỗi giây | Browser throttle `setInterval` khi tab ẩn làm đồng hồ SLA bị trễ (drift) | Tính theo hiệu số đồng hồ hệ thống `Math.max(0, deadlineMs - Date.now())` và lắng nghe `document.addEventListener('visibilitychange', ...)` để resync ngay khi tab `visible`. Kiểm chứng qua `useAppealSlaTimer.test.js` (pass). | Resolved |
+| **AUD-09** | **Mongoose 8 Legacy Options** (`server/server.js`, `server/models/*`) | Hardcode `MONGODB_URI`, dùng `useNewUrlParser`, `useUnifiedTopology`, callback `.exec((err, doc) => ...)` | Lỗi deprecated options hoặc crash trên Mongoose 8; lộ secret trong repo | Đọc `process.env.MONGODB_URI` qua `dotenv` (guard `if (!process.env.MONGODB_URI) throw new Error(...)`), gọi `await mongoose.connect(process.env.MONGODB_URI)` không options cũ, dùng `async/await` + `.lean()`. | Resolved |
 
 ---
 
-## 2. Nhật ký kiểm chứng bổ sung (Runtime / Testing)
+## 2. Kết quả Kiểm chứng Cuối cùng (Final Verification)
 
-> Ghi thêm các lỗi phát sinh mới trong quá trình code và test từng Sprint / Homework theo mẫu bên dưới:
-
-```markdown
-### [AUD-XX] Tiêu đề lỗi ngắn gọn
-- **Sprint/HW:** ...
-- **Triệu chứng:** ...
-- **Nguyên nhân gốc (Root Cause):** ...
-- **Cách sửa & Test xác nhận:** ...
-```
+- **Vitest (`npx vitest run`):** 7/7 test files, 15/15 tests passed.
+- **Linter (`npm run lint` / `npx eslint .`):** 0 errors, 0 warnings.
+- **Production Build (`npm run build`):** `vite build` thành công, tách chunk `React.lazy()` sạch sẽ, không lỗi.
+- **Security / Git Hygiene:** `.env` được chặn bởi `.gitignore`, chỉ commit `.env.example`.

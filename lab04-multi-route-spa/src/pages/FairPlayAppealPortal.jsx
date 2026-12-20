@@ -124,10 +124,11 @@ export default function FairPlayAppealPortal() {
   const { playerID } = useParams()
   const dossierData = tribunalCases[playerID] || null
 
+  const [portalOpenedAt] = useState(() => Date.now())
   const matrix = useMemo(() => computeMatrix(dossierData), [dossierData])
   const deadlineMs = useMemo(
-    () => Date.now() + (dossierData?.slaMinutes || 30) * 60_000,
-    [dossierData],
+    () => portalOpenedAt + (dossierData?.slaMinutes || 30) * 60_000,
+    [portalOpenedAt, dossierData],
   )
   const sla = useAppealSlaTimer(deadlineMs)
 
