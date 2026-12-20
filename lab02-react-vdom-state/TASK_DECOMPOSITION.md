@@ -1,0 +1,79 @@
+# Task Decomposition & Work Breakdown Structure (WBS)
+
+**Project:** `lab02-react-vdom-state`  
+**Author:** Nguyen Ha Linh (24520963) - UIT VNUHCM (MSIS207)
+
+---
+
+## Phase 0: Setup & Contracts
+
+- **0.1 Project Initialization**: Initialize clean Vite + Vanilla JS project in `lab02-react-vdom-state/` with `package.json`, `index.html`, `src/main.js`, and `src/styles/main.css`.
+- **0.2 Engineering Rules**: Create `project-rules.md` with banned anti-patterns, mandatory standards, and student metadata.
+- **0.3 Work Breakdown Structure**: Create `TASK_DECOMPOSITION.md` covering Phases 0 through 7.
+
+---
+
+## Phase 1: In-Class Sprint 1 (VNode & Mounting Engine)
+
+- **1.1 VNode Factory (`createElement` / `h`)**: Define immutable Virtual DOM node structure (`type`, `props`, `children`, `key`).
+- **1.2 DOM Renderer (`mount`)**: Recursively convert VNodes into real DOM nodes using `document.createElement`, `document.createTextNode`, and `replaceChildren`.
+- **1.3 Attribute & Style Binding**: Safely apply `className`, `dataset`, `aria-*`, boolean attributes, and style objects without `innerHTML`.
+- **1.4 Smoke Demo**: Render a semantic static component tree into `#app` and verify output.
+
+---
+
+## Phase 2: In-Class Sprint 2 (Reactive `useState` & Event Delegation)
+
+- **2.1 Hook Runtime (`useState`)**: Implement indexed hook state storage, `setState` (functional and direct updates), and automatic re-render scheduling.
+- **2.2 VDOM Diffing / Reconciliation**: Implement keyed child diffing and minimal DOM patching (`patch`) to preserve focus and input state.
+- **2.3 Root Event Delegation**: Implement single root listener delegating click, input, and `keydown` events via `data-*` action attributes.
+- **2.4 Interactive Verification**: Build a reactive counter/list demo with stable keys and zero inline handlers.
+
+---
+
+## Phase 3: Performance & Sprint 3 (Memo, Windowing, 4-State FSM)
+
+- **3.1 Component Memoization (`memo`)**: Shallow-compare props to skip unnecessary subtree diffs.
+- **3.2 List Windowing / Virtualization**: Render only visible rows plus overscan buffer for large datasets (1,000+ items).
+- **3.3 4-State Finite State Machine (FSM)**: Model async/UI flows cleanly across `IDLE`, `LOADING`, `SUCCESS`, and `ERROR` states with explicit transitions.
+- **3.4 Performance Benchmark**: Verify frame stability and minimal DOM node count during rapid updates.
+
+---
+
+## Phase 4: HW1 (WCAG 2.2 AA Data-Grid)
+
+- **4.1 Semantic Table Structure**: Build `<table role="grid">` with `<thead>`, `<tbody>`, `scope="col"`, and `aria-sort`.
+- **4.2 Keyboard Navigation**: Implement `keydown` + `e.key` roving tabindex (`ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight`, `Home`, `End`, `Enter`, `Space`).
+- **4.3 Sorting, Filtering & Live Announcements**: Add column sorting, search filtering, and `aria-live="polite"` status updates.
+- **4.4 WCAG 2.2 AA Contrast & Focus**: Ensure visible `:focus-visible` outlines, 4.5:1 text contrast, and >= 24x24px target sizes.
+
+---
+
+## Phase 5: HW2 (Concurrent FIFO Audio Visualizer Queue)
+
+- **5.1 FIFO Queue Manager**: Implement a strict First-In, First-Out queue for audio tracks/clips with add, play-next, pause, and clear controls.
+- **5.2 Web Audio API & Canvas Visualizer**: Connect `AudioContext` + `AnalyserNode` to render real-time frequency bars on `<canvas>` using `requestAnimationFrame`.
+- **5.3 Concurrency & Lifecycle Cleanup**: Handle rapid enqueue/skip actions safely without overlapping audio streams or leaked animation frames.
+- **5.4 Accessible Controls**: Provide semantic `<button>` controls and `aria-live` track status updates.
+
+---
+
+## Phase 6: HW3 (High-Concurrency Flash-Sale Engine - 8+ commits)
+
+- **6.1 Commit 1 - Domain Model & Seed Catalog**: Define flash-sale item schema, stock counters, and deadline timestamps.
+- **6.2 Commit 2 - Timestamp-Driven Countdown (`rAF`)**: Implement drift-free countdown timer using `requestAnimationFrame` and target timestamps (no `setInterval`).
+- **6.3 Commit 3 - Optimistic UI & 4-State Checkout FSM**: Transition item state through `AVAILABLE`, `RESERVING`, `PURCHASED`, and `SOLD_OUT` / `FAILED`.
+- **6.4 Commit 4 - Concurrency Lock & Request Queue**: Prevent double-submit race conditions and serialize concurrent purchase requests.
+- **6.5 Commit 5 - Simulated Stock Contention & Rollback**: Handle out-of-stock responses with clean state rollback and user feedback.
+- **6.6 Commit 6 - Live Activity Feed with Windowing**: Display recent flash-sale events using stable keys and virtualized/capped rendering.
+- **6.7 Commit 7 - Root Event Delegation & Keyboard Shortcuts**: Route all buy/filter actions through root delegation with accessible keyboard support.
+- **6.8 Commit 8 - Stress Test & Metrics Panel**: Add a burst-click simulation control and render live latency/success/rollback metrics.
+
+---
+
+## Phase 7: AI Failure Mode Audit & Final Verification
+
+- **7.1 Anti-Pattern Scan**: Audit the codebase to confirm zero occurrences of `var`, `keypress`, `keyCode`, `innerHTML`, `onclick=`, `setInterval` countdowns, `key={index}`, `key={Math.random()}`, or `div`-soup.
+- **7.2 Accessibility & Semantic Audit**: Verify landmark structure, keyboard-only navigation, and `aria-*` correctness.
+- **7.3 Build & Runtime Verification**: Run `npm run build` and verify zero console errors or warnings across all modules.
+- **7.4 Documentation & Commit History Check**: Confirm Conventional Commits history and simple English across all files.

@@ -1,0 +1,16 @@
+{
+  "name": "lab02-react-vdom-state",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Lab 02: Virtual DOM, Reactive State, Performance Optimization, and High-Concurrency UI",
+  "author": "Nguyen Ha Linh <24520963@gm.uit.edu.vn>",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
