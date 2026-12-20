@@ -1,0 +1,350 @@
+.arena {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 960px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 1.25rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 180, 0, 0.3);
+  background: linear-gradient(160deg, #121622 0%, #1a2133 100%);
+  color: #f4f7fc;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.arena *,
+.arena *::before,
+.arena *::after {
+  box-sizing: border-box;
+}
+
+.header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.35rem;
+  color: #ffb800;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  color: #c5d1e8;
+}
+
+.dropsSection,
+.leaderboardSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 1.08rem;
+  color: #e6eefc;
+}
+
+.resetBtn {
+  padding: 0.42rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #232d45;
+  color: #f4f7fc;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.resetBtn:hover {
+  border-color: #ffb800;
+}
+
+.resetBtn:focus-visible {
+  outline: 3px solid #79c0ff;
+  outline-offset: 2px;
+}
+
+.alertBanner {
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(248, 81, 73, 0.16);
+  border: 1px solid #f85149;
+  color: #ffd7d5;
+  font-size: 0.88rem;
+}
+
+.noticeBar {
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(88, 166, 255, 0.12);
+  border: 1px solid rgba(88, 166, 255, 0.35);
+  color: #cfe4ff;
+  font-size: 0.85rem;
+}
+
+.crateGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.crateCard {
+  padding: 0.95rem;
+  border-radius: 14px;
+  background: rgba(11, 15, 24, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.crateHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.crateBadge {
+  padding: 0.18rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(255, 184, 0, 0.16);
+  color: #ffd15c;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.statusPill {
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.status_WARMUP {
+  background: rgba(210, 153, 34, 0.22);
+  color: #f2cc60;
+}
+
+.status_AIRDROP_LIVE {
+  background: rgba(46, 160, 67, 0.25);
+  color: #7ee787;
+}
+
+.status_LOOTED_OUT {
+  background: rgba(248, 81, 73, 0.22);
+  color: #ffa198;
+}
+
+.status_EXPIRED {
+  background: rgba(139, 148, 158, 0.25);
+  color: #b1bac4;
+}
+
+.crateTitle {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.crateMeta {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+}
+
+.metaRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.metaDt {
+  color: #9bb0d1;
+}
+
+.metaDd {
+  margin: 0;
+  text-align: right;
+  color: #e6eefc;
+}
+
+.metaDdPrice {
+  margin: 0;
+  font-weight: 700;
+  color: #ffd15c;
+}
+
+.metaDdTimer {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+  color: #7ee787;
+}
+
+.claimBtn {
+  margin-top: auto;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid #ffb800;
+  background: linear-gradient(180deg, #ffca3a 0%, #f09d12 100%);
+  color: #121622;
+  font-weight: 800;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.claimBtn:disabled {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: #232b3e;
+  color: #8f9cb5;
+  cursor: not-allowed;
+}
+
+.claimBtn:focus-visible {
+  outline: 3px solid #79c0ff;
+  outline-offset: 2px;
+}
+
+.filterBar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.filterField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.filterLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #b8c6e0;
+}
+
+.input,
+.select {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #0d121d;
+  color: #f4f7fc;
+  font-size: 0.86rem;
+}
+
+.leaderboardCount {
+  font-size: 0.82rem;
+  color: #9bb0d1;
+}
+
+.tableWrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(11, 15, 24, 0.82);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.table th,
+.table td {
+  padding: 0.65rem 0.7rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+}
+
+.table th {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #9bb0d1;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.rankCell {
+  font-weight: 700;
+  color: #ffd15c;
+}
+
+.teamCell {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.teamTag {
+  padding: 0.12rem 0.4rem;
+  border-radius: 4px;
+  background: rgba(121, 192, 255, 0.16);
+  color: #79c0ff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.totalCell {
+  font-weight: 800;
+  color: #7ee787;
+}
+
+.emptyCell {
+  text-align: center;
+  color: #9bb0d1;
+  padding: 1rem;
+}
+
+@media (max-width: 820px) {
+  .crateGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .arena {
+    padding: 0.9rem;
+  }
+
+  .title {
+    font-size: 1.12rem;
+  }
+
+  .filterBar {
+    grid-template-columns: 1fr;
+  }
+
+  .table th,
+  .table td {
+    padding: 0.5rem 0.45rem;
+    font-size: 0.78rem;
+  }
+}
