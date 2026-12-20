@@ -33,8 +33,8 @@
 
 ## Phase 3: Performance & Sprint 3 (Memo, Windowing, 4-State FSM)
 
-- **3.1 Component Memoization (`memo`)**: Shallow-compare props to skip unnecessary subtree diffs.
-- **3.2 List Windowing / Virtualization**: Render only visible rows plus overscan buffer for large datasets (1,000+ items).
+- [x] **3.1 Component Memoization (`memo`)**: Implemented `memo(FunctionalComponent)` with `shallowEqual` using `Object.is`.
+- [x] **3.2 List Windowing / Virtualization**: Implemented `calculateWindow` returning `{ startIndex, endIndex, offsetY, totalHeight }` and unit tests.
 - **3.3 4-State Finite State Machine (FSM)**: Model async/UI flows cleanly across `IDLE`, `LOADING`, `SUCCESS`, and `ERROR` states with explicit transitions.
 - **3.4 Performance Benchmark**: Verify frame stability and minimal DOM node count during rapid updates.
 
