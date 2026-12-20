@@ -69,3 +69,96 @@ export function createElement(type, props, ...children) {
     },
   };
 }
+
+const SVG_TAGS = new Set(['svg', 'path', 'circle', 'rect', 'line']);
+
+/**
+ * Apply VNode props to a real DOM element without attaching inline event listeners.
+ *
+ * @param {Element} dom
+ * @param {Record<string, unknown>} props
+ * @param {boolean} isSvg
+ */
+function applyProps(dom, props, isSvg) {
+  for (const [key, value] of Object.entries(props)) {
+    if (key === 'children' || key === 'key' || key.startsWith('on')) {
+      continue;
+    }
+
+    if (value === null || value === undefined) {
+      continue;
+    }
+
+    if (key === 'className') {
+      if (isSvg) {
+        dom.setAttribute('class', String(value));
+      } else {
+        dom.className = String(value);
+      }
+      continue;
+    }
+
+    if (key === 'style' && typeof value === 'object') {
+      Object.assign(dom.style, value);
+      continue;
+    }
+
+    if (key === 'dataset' && typeof value === 'object') {
+      for (const [dataKey, dataValue] of Object.entries(value)) {
+        if (dataValue !== null && dataValue !== undefined) {
+          dom.dataset[dataKey] = String(dataValue);
+        }
+      }
+      continue;
+    }
+
+    if (typeof value === 'boolean') {
+      if (value) {
+        dom.setAttribute(key, '');
+      }
+      continue;
+    }
+
+    dom.setAttribute(key, String(value));
+  }
+}
+
+/**
+ * Render a Virtual DOM node into a real DOM node.
+ *
+ * @param {unknown} vNode
+ * @returns {Node}
+ */
+export function renderToDOM(vNode) {
+  if (vNode === null || vNode === undefined || vNode === false) {
+    return document.createTextNode('');
+  }
+
+  if (typeof vNode !== 'object') {
+    return document.createTextNode(String(vNode));
+  }
+
+  if (typeof vNode.type === 'function') {
+    return renderToDOM(vNode.type(vNode.props ?? {}));
+  }
+
+  if (vNode.type === 'TEXT_ELEMENT') {
+    return document.createTextNode(vNode.props?.nodeValue ?? '');
+  }
+
+  const isSvg = SVG_TAGS.has(vNode.type);
+  const dom = isSvg
+    ? document.createElementNS('http://www.w3.org/2000/svg', vNode.type)
+    : document.createElement(vNode.type);
+
+  dom.__vnode = vNode;
+  applyProps(dom, vNode.props ?? {}, isSvg);
+
+  const children = vNode.props?.children ?? [];
+  for (const child of children) {
+    dom.appendChild(renderToDOM(child));
+  }
+
+  return dom;
+}
+
