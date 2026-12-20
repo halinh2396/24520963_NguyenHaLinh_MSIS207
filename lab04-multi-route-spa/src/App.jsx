@@ -1,122 +1,127 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { Suspense, lazy } from 'react'
+import { BrowserRouter, NavLink, Navigate, Route, Routes } from 'react-router'
+import Skeleton from './components/Skeleton.jsx'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+const PeopleLayout = lazy(() => import('./components/PeopleLayout.jsx'))
+const PersonDetail = lazy(() => import('./components/PersonDetail.jsx'))
 
+function ModulePlaceholder({ title, description }) {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    <section className="placeholder-card">
+      <h2>{title}</h2>
+      <p>{description}</p>
+    </section>
   )
 }
 
-export default App
+const navItems = [
+  { to: '/sprint1', label: 'Sprint 1: Directory' },
+  { to: '/sprint2', label: 'Sprint 2: Forms' },
+  { to: '/sprint3', label: 'Sprint 3: Forum API' },
+  { to: '/gallery', label: 'HW1: Gallery' },
+  { to: '/swipe', label: 'HW2: SwipeDeck' },
+  { to: '/tribunal', label: 'HW3: Tribunal' },
+]
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <div className="app-shell">
+        <header className="app-header">
+          <div className="brand">
+            <strong>MSIS207 Lab 4 SPA</strong>
+            <span>Nguyen Ha Linh (24520963)</span>
+          </div>
+          <nav className="main-nav" aria-label="Điều hướng chính Lab 4">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  isActive ? 'nav-pill active' : 'nav-pill'
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+        </header>
+
+        <main className="app-main">
+          <Suspense
+            fallback={<Skeleton aria-busy="true" aria-live="polite" />}
+          >
+            <Routes>
+              <Route
+                path="/"
+                element={<Navigate to="/sprint1/24520963" replace />}
+              />
+              <Route path="/sprint1" element={<PeopleLayout />}>
+                <Route
+                  index
+                  element={<Navigate to="24520963" replace />}
+                />
+                <Route path=":id" element={<PersonDetail />} />
+              </Route>
+              <Route
+                path="/sprint2"
+                element={
+                  <ModulePlaceholder
+                    title="Sprint 2 — Reusable Form Controls"
+                    description="Module đang được phát triển ở Sprint 2."
+                  />
+                }
+              />
+              <Route
+                path="/sprint3"
+                element={
+                  <ModulePlaceholder
+                    title="Sprint 3 — Forum Messages API"
+                    description="Module đang được phát triển ở Sprint 3."
+                  />
+                }
+              />
+              <Route
+                path="/gallery"
+                element={
+                  <ModulePlaceholder
+                    title="HW1 — Photo & Evidence Gallery SPA"
+                    description="Module đang được phát triển ở Homework 1."
+                  />
+                }
+              />
+              <Route
+                path="/swipe"
+                element={
+                  <ModulePlaceholder
+                    title="HW2 — Hẹn Hò Nhưng Không Yêu (SwipeDeck)"
+                    description="Module đang được phát triển ở Homework 2."
+                  />
+                }
+              />
+              <Route
+                path="/tribunal"
+                element={
+                  <ModulePlaceholder
+                    title="HW3 — Esports Fair-Play Appeal Tribunal"
+                    description="Module đang được phát triển ở Homework 3."
+                  />
+                }
+              />
+              <Route
+                path="*"
+                element={
+                  <div role="alert" className="alert-404">
+                    <h2>404 — Trang không tồn tại</h2>
+                    <p>Đường dẫn bạn truy cập không hợp lệ.</p>
+                  </div>
+                }
+              />
+            </Routes>
+          </Suspense>
+        </main>
+      </div>
+    </BrowserRouter>
+  )
+}
