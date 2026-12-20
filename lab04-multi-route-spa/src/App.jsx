@@ -9,15 +9,9 @@ const Sprint2Page = lazy(() => import('./pages/Sprint2Page.jsx'))
 const ForumChannelPage = lazy(() => import('./components/ForumChannelPage.jsx'))
 const PhotoGalleryLayout = lazy(() => import('./pages/PhotoGalleryLayout.jsx'))
 const SwipeDeck = lazy(() => import('./pages/SwipeDeck.jsx'))
-
-function ModulePlaceholder({ title, description }) {
-  return (
-    <section className="placeholder-card">
-      <h2>{title}</h2>
-      <p>{description}</p>
-    </section>
-  )
-}
+const FairPlayAppealPortal = lazy(() =>
+  import('./pages/FairPlayAppealPortal.jsx'),
+)
 
 const navItems = [
   { to: '/sprint1', label: 'Sprint 1: Directory' },
@@ -25,7 +19,7 @@ const navItems = [
   { to: '/sprint3', label: 'Sprint 3: Forum API' },
   { to: '/gallery', label: 'HW1: Gallery' },
   { to: '/swipe', label: 'HW2: SwipeDeck' },
-  { to: '/tribunal', label: 'HW3: Tribunal' },
+  { to: '/dossier/himass', label: 'HW3: Tribunal' },
 ]
 
 export default function App() {
@@ -74,12 +68,11 @@ export default function App() {
               <Route path="/swipe" element={<SwipeDeck />} />
               <Route
                 path="/tribunal"
-                element={
-                  <ModulePlaceholder
-                    title="HW3 — Esports Fair-Play Appeal Tribunal"
-                    description="Module đang được phát triển ở Homework 3."
-                  />
-                }
+                element={<Navigate to="/dossier/himass" replace />}
+              />
+              <Route
+                path="/dossier/:playerID"
+                element={<FairPlayAppealPortal />}
               />
               <Route
                 path="*"
