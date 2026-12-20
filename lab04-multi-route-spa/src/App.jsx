@@ -6,6 +6,7 @@ import './App.css'
 const PeopleLayout = lazy(() => import('./components/PeopleLayout.jsx'))
 const PersonDetail = lazy(() => import('./components/PersonDetail.jsx'))
 const Sprint2Page = lazy(() => import('./pages/Sprint2Page.jsx'))
+const ForumChannelPage = lazy(() => import('./components/ForumChannelPage.jsx'))
 
 function ModulePlaceholder({ title, description }) {
   return (
@@ -66,15 +67,7 @@ export default function App() {
                 <Route path=":id" element={<PersonDetail />} />
               </Route>
               <Route path="/sprint2" element={<Sprint2Page />} />
-              <Route
-                path="/sprint3"
-                element={
-                  <ModulePlaceholder
-                    title="Sprint 3 — Forum Messages API"
-                    description="Module đang được phát triển ở Sprint 3."
-                  />
-                }
-              />
+              <Route path="/sprint3" element={<ForumChannelPage />} />
               <Route
                 path="/gallery"
                 element={

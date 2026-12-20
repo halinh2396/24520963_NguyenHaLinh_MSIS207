@@ -315,3 +315,61 @@
 .muted-text {
   color: #64748b;
 }
+.forum-page {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.forum-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.forum-header h2 {
+  margin: 0;
+}
+
+.forum-tabs {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.forum-messages-dl {
+  margin: 0 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.forum-messages-dl dt {
+  margin-top: 0.65rem;
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+.forum-messages-dl dt time {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-left: 0.5rem;
+}
+
+.forum-messages-dl dd {
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.forum-form {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 1rem;
+}
