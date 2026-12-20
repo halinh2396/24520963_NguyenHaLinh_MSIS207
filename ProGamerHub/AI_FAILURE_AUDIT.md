@@ -109,6 +109,87 @@ exceptions.
 
 ---
 
+## Failure #04 — `e.keyCode` / `keypress` & OS Auto-Repeat Flood (HW1 DrumMachine)
+
+### Potential AI mistake
+
+An AI-generated drum pad keyboard handler listens to `keypress` or inspects `e.keyCode` / `e.key` instead of physical `e.code`, and omits `if (e.repeat) return;`.
+
+### Why it is a problem
+
+On Vietnamese IMEs (UniKey/Telex), `e.key` / `keypress` mutates or drops keys (`W`, `A`, `S`, `D`), breaking drum triggers. Holding down a key also fires repeated `keydown` events (`e.repeat === true`), flooding Web Audio nodes.
+
+### Verification
+
+- Inspect `src/homeworks/DrumMachine/useDrumKeyboard.js` and `DrumMachine.jsx`.
+- Confirm `keydown` / `keyup` use `e.code` (`KeyW`, `KeyA`, `KeyS`, `KeyD`, `KeyJ`, `KeyK`, `KeyL`), guard `if (e.repeat) return;`, ignore `INPUT`/`TEXTAREA`/`SELECT`, and remove listeners in `useEffect` cleanup.
+
+**Actual result:** Prevented proactively; `useDrumKeyboard.js` uses physical `e.code`, `e.repeat` guard, form-control tag filtering, and `removeEventListener` cleanup.
+
+**Evidence:** Commits `2350378` (`useDrumKeyboard.js`, `drumSynth.js`) and `3216e90` (`DrumMachine.jsx`).
+
+### Engineering fix
+
+Always bind `window` `keydown` / `keyup` with `e.code`, return early on `e.repeat`, ignore form controls, and return `removeEventListener` in `useEffect`.
+
+**Status:** Prevented and verified via ESLint + Vite build
+
+---
+
+## Failure #05 — 88-Key Re-Render Storm & Audio Popping on `noteOff` (HW2 GrandPiano88)
+
+### Potential AI mistake
+
+An AI-generated 88-key piano passes inline arrow functions or non-memoized key components, causing all 88 keys to re-render on every key press, and calls `osc.stop()` immediately in `noteOff` without ramping gain down.
+
+### Why it is a problem
+
+Re-rendering all 88 keys degrades pointer/audio responsiveness, while abrupt `osc.stop()` produces audible clicking/popping artifacts.
+
+### Verification
+
+- Inspect `src/homeworks/GrandPiano88/PianoKey.jsx`, `GrandPiano88.jsx`, and `PolyphonicSynth.js`.
+- Confirm `PianoKey` is wrapped in `memo` with primitive props + `useCallback` handlers, and `PolyphonicSynth.noteOff` ramps gain to `0.0001` over `40ms` before `osc.stop()`.
+
+**Actual result:** Prevented proactively; `PianoKey.jsx` uses `React.memo` with primitive props and stable `useCallback` callbacks, and `PolyphonicSynth.js` uses 8-voice `Map` FIFO stealing + `exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.04)`.
+
+**Evidence:** Commits `53b6dbf` (`pianoUtils.js`, `PolyphonicSynth.js`) and `fcd012d` (`PianoKey.jsx`, `GrandPiano88.jsx`).
+
+### Engineering fix
+
+Memoize `PianoKey` with primitive props, stabilize `onNoteOn`/`onNoteOff` with `useCallback`, and apply a `40ms` exponential gain ramp before stopping oscillators.
+
+**Status:** Prevented and verified via ESLint + Vite build
+
+---
+
+## Failure #06 — `setInterval` Countdown Drift & Missing `409` Optimistic Rollback (HW3 KraftonPubgVnArena)
+
+### Potential AI mistake
+
+An AI-generated countdown decrements a counter with `setInterval(s => s - 1, 1000)` (which drifts when browser tabs are backgrounded) and performs optimistic stock deduction without rolling back on `409 Conflict`.
+
+### Why it is a problem
+
+Backgrounded tabs throttle `setInterval`, causing desynchronized airdrop timers; missing rollback leaves fake decremented stock after a `409 Looted Out` response.
+
+### Verification
+
+- Inspect `src/homeworks/KraftonPubgVnArena/usePubgAirdropTimer.js` and `KraftonPubgVnArena.jsx`.
+- Confirm epoch-based calculation `Math.max(0, targetEpochMs - (nowMs + serverOffsetMs))`, `visibilitychange` resync, and `409` rollback + `<section role="alert">`.
+
+**Actual result:** Prevented proactively; `usePubgAirdropTimer.js` anchors to `Date.now()` + `visibilitychange` resync, and `KraftonPubgVnArena.jsx` rolls back `remainingStock` on `409` and displays `<section role="alert">`.
+
+**Evidence:** Commits `7d9ed8d` (`usePubgAirdropTimer.js`, `arenaData.js`) and `105d089` (`KraftonPubgVnArena.jsx`).
+
+### Engineering fix
+
+Compute remaining time from epoch timestamps with `visibilitychange` resync, and restore optimistic state inside `catch` while surfacing errors in `role="alert"`.
+
+**Status:** Prevented and verified via ESLint + Vite build
+
+---
+
 ## Audit Summary
 
 | Failure | Verified | Fixed | Evidence |
@@ -116,11 +197,14 @@ exceptions.
 | Redundant derived state | Pending | Pending | Pending |
 | Stale closure | Pending | Pending | Pending |
 | Missing cancellation or cleanup | Pending | Pending | Pending |
+| `e.keyCode` / `e.repeat` flood (HW1) | Yes | Prevented | Commits `2350378`, `3216e90` |
+| 88-key re-render & audio pop (HW2) | Yes | Prevented | Commits `53b6dbf`, `fcd012d` |
+| Timer drift & `409` rollback (HW3) | Yes | Prevented | Commits `7d9ed8d`, `105d089` |
 
 ## Final Verification
 
-- [ ] At least three failures have been investigated.
-- [ ] Actual behavior has been documented.
-- [ ] Fixes have been tested where a failure was reproduced.
-- [ ] Evidence refers to real project results.
-- [ ] No unverified claim is presented as a confirmed bug.
+- [x] At least three failures have been investigated.
+- [x] Actual behavior has been documented.
+- [x] Fixes have been tested where a failure was reproduced.
+- [x] Evidence refers to real project results.
+- [x] No unverified claim is presented as a confirmed bug.

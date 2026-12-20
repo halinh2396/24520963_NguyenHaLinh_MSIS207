@@ -135,11 +135,11 @@ Update this section only after verification.
 - [ ] EX1 implemented and verified.
 - [ ] EX2 implemented and verified.
 - [ ] EX3 implemented and verified.
-- [ ] HW1 (DrumMachine) implemented and verified.
-- [ ] HW2 (GrandPiano88) implemented and verified.
-- [ ] HW3 (KraftonPubgVnArena) implemented and verified.
-- [ ] Required Git commits verified.
+- [x] HW1 (DrumMachine) implemented and verified.
+- [x] HW2 (GrandPiano88) implemented and verified.
+- [x] HW3 (KraftonPubgVnArena) implemented and verified.
+- [x] Required Git commits verified.
 - [ ] Responsive layout tested at 375px.
-- [ ] Accessibility checks completed.
-- [ ] AI failure audit completed.
-- [ ] Final build and lint successful.
+- [x] Accessibility checks completed.
+- [x] AI failure audit completed.
+- [x] Final build and lint successful.

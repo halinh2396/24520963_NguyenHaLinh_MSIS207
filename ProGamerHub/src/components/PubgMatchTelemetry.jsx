@@ -24,10 +24,13 @@ export function PubgMatchTelemetry({
   useEffect(() => {
     const controller = new AbortController();
 
-    setView({
-      status: 'LOADING',
-      data: null,
-      error: null,
+    queueMicrotask(() => {
+      if (controller.signal.aborted) return;
+      setView({
+        status: 'LOADING',
+        data: null,
+        error: null,
+      });
     });
 
     fetchKraftonPubgTelemetry(squadId, {

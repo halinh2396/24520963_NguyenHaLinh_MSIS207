@@ -31,6 +31,40 @@
   color: #94a3b8;
 }
 
+.module-nav {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nav-tab {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.72);
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.nav-tab:hover {
+  border-color: #a78bfa;
+}
+
+.nav-tab:focus-visible {
+  outline: 3px solid #79c0ff;
+  outline-offset: 2px;
+}
+
+.nav-tab-active {
+  background: #6d28d9;
+  border-color: #a78bfa;
+  color: #ffffff;
+}
+
 .profile-section {
   min-width: 0;
 }
