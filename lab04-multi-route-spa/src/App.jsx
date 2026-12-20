@@ -7,6 +7,7 @@ const PeopleLayout = lazy(() => import('./components/PeopleLayout.jsx'))
 const PersonDetail = lazy(() => import('./components/PersonDetail.jsx'))
 const Sprint2Page = lazy(() => import('./pages/Sprint2Page.jsx'))
 const ForumChannelPage = lazy(() => import('./components/ForumChannelPage.jsx'))
+const PhotoGalleryLayout = lazy(() => import('./pages/PhotoGalleryLayout.jsx'))
 
 function ModulePlaceholder({ title, description }) {
   return (
@@ -68,15 +69,7 @@ export default function App() {
               </Route>
               <Route path="/sprint2" element={<Sprint2Page />} />
               <Route path="/sprint3" element={<ForumChannelPage />} />
-              <Route
-                path="/gallery"
-                element={
-                  <ModulePlaceholder
-                    title="HW1 — Photo & Evidence Gallery SPA"
-                    description="Module đang được phát triển ở Homework 1."
-                  />
-                }
-              />
+              <Route path="/gallery" element={<PhotoGalleryLayout />} />
               <Route
                 path="/swipe"
                 element={
