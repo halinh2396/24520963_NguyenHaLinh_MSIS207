@@ -15,9 +15,9 @@
 
 ## Phase 1: In-Class Sprint 1 (VNode & Mounting Engine)
 
-- **1.1 VNode Factory (`createElement` / `h`)**: Define immutable Virtual DOM node structure (`type`, `props`, `children`, `key`).
-- **1.2 DOM Renderer (`mount`)**: Recursively convert VNodes into real DOM nodes using `document.createElement`, `document.createTextNode`, and `replaceChildren`.
-- **1.3 Attribute & Style Binding**: Safely apply `className`, `dataset`, `aria-*`, boolean attributes, and style objects without `innerHTML`.
+- [x] **1.1 VNode Factory (`createElement` / `h`)**: Define immutable Virtual DOM node structure (`type`, `props`, `children`, `key`).
+- [x] **1.2 DOM Renderer (`mount`)**: Recursively convert VNodes into real DOM nodes using `document.createElement`, `document.createTextNode`, and `replaceChildren`.
+- [x] **1.3 Attribute & Style Binding**: Safely apply `className`, `dataset`, `aria-*`, boolean attributes, and style objects without `innerHTML`.
 - **1.4 Smoke Demo**: Render a semantic static component tree into `#app` and verify output.
 
 ---
