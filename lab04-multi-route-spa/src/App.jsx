@@ -8,6 +8,7 @@ const PersonDetail = lazy(() => import('./components/PersonDetail.jsx'))
 const Sprint2Page = lazy(() => import('./pages/Sprint2Page.jsx'))
 const ForumChannelPage = lazy(() => import('./components/ForumChannelPage.jsx'))
 const PhotoGalleryLayout = lazy(() => import('./pages/PhotoGalleryLayout.jsx'))
+const SwipeDeck = lazy(() => import('./pages/SwipeDeck.jsx'))
 
 function ModulePlaceholder({ title, description }) {
   return (
@@ -70,15 +71,7 @@ export default function App() {
               <Route path="/sprint2" element={<Sprint2Page />} />
               <Route path="/sprint3" element={<ForumChannelPage />} />
               <Route path="/gallery" element={<PhotoGalleryLayout />} />
-              <Route
-                path="/swipe"
-                element={
-                  <ModulePlaceholder
-                    title="HW2 — Hẹn Hò Nhưng Không Yêu (SwipeDeck)"
-                    description="Module đang được phát triển ở Homework 2."
-                  />
-                }
-              />
+              <Route path="/swipe" element={<SwipeDeck />} />
               <Route
                 path="/tribunal"
                 element={

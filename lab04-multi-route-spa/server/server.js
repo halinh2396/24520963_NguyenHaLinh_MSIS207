@@ -2,6 +2,9 @@ import crypto from 'node:crypto'
 import cors from 'cors'
 import dotenv from 'dotenv'
 import express from 'express'
+import mongoose from 'mongoose'
+import Profile from './models/Profile.js'
+import Swipe from './models/Swipe.js'
 
 dotenv.config({ path: '../.env' })
 
@@ -81,10 +84,62 @@ app.post('/api/messages/:forum', (req, res) => {
   return res.status(201).json(created)
 })
 
+export async function connectDatabase() {
+  if (!process.env.MONGODB_URI) {
+    throw new Error('MONGODB_URI missing')
+  }
+  await mongoose.connect(process.env.MONGODB_URI)
+}
+
+const SCORE_MAP = {
+  LIKE: 10,
+  PASS: -5,
+  SUPERLIKE: 15,
+}
+
+app.get('/api/profiles', async (_req, res) => {
+  try {
+    const profiles = await Profile.find().lean()
+    return res.json({ profiles })
+  } catch (err) {
+    return res.status(500).json({ error: err.message || 'Database error' })
+  }
+})
+
+app.post('/api/swipe', async (req, res) => {
+  try {
+    const { profileId, action, player = 'Nguyen Ha Linh (24520963)' } =
+      req.body || {}
+    if (!profileId || !SCORE_MAP[action]) {
+      return res
+        .status(400)
+        .json({ error: 'Valid profileId and action (LIKE|PASS|SUPERLIKE) are required.' })
+    }
+
+    const swipe = await Swipe.create({
+      profileId,
+      player,
+      action,
+      scoreDelta: SCORE_MAP[action],
+    })
+
+    return res.status(201).json({ swipe })
+  } catch (err) {
+    return res.status(500).json({ error: err.message || 'Failed to record swipe' })
+  }
+})
+
 export default app
 
 if (process.env.NODE_ENV !== 'test') {
-  app.listen(PORT, () => {
-    console.log(`Lab 4 Express server listening on http://localhost:${PORT}`)
-  })
+  connectDatabase()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`Lab 4 Express server listening on http://localhost:${PORT}`)
+      })
+    })
+    .catch((err) => {
+      console.error('Failed to connect to MongoDB:', err.message)
+      process.exit(1)
+    })
 }
