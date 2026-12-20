@@ -5,6 +5,7 @@ import './App.css'
 
 const PeopleLayout = lazy(() => import('./components/PeopleLayout.jsx'))
 const PersonDetail = lazy(() => import('./components/PersonDetail.jsx'))
+const Sprint2Page = lazy(() => import('./pages/Sprint2Page.jsx'))
 
 function ModulePlaceholder({ title, description }) {
   return (
@@ -64,15 +65,7 @@ export default function App() {
                 />
                 <Route path=":id" element={<PersonDetail />} />
               </Route>
-              <Route
-                path="/sprint2"
-                element={
-                  <ModulePlaceholder
-                    title="Sprint 2 — Reusable Form Controls"
-                    description="Module đang được phát triển ở Sprint 2."
-                  />
-                }
-              />
+              <Route path="/sprint2" element={<Sprint2Page />} />
               <Route
                 path="/sprint3"
                 element={
