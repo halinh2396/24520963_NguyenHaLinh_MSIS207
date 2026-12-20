@@ -1,0 +1,286 @@
+.pianoShell {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 1.2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(121, 192, 255, 0.25);
+  background: linear-gradient(165deg, #0d1321 0%, #151e33 100%);
+  color: #f0f4fc;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pianoShell *,
+.pianoShell *::before,
+.pianoShell *::after {
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 0.75rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #79c0ff;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #b4c2dc;
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.buttonGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.actionBtn {
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #1f2b46;
+  color: #f0f4fc;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.actionBtn:hover:not(:disabled) {
+  border-color: #79c0ff;
+  background: #273759;
+}
+
+.actionBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.actionBtn:focus-visible {
+  outline: 3px solid #ffd15c;
+  outline-offset: 2px;
+}
+
+.recordActive {
+  background: #b62324;
+  border-color: #f85149;
+}
+
+.replayBtn {
+  background: #1f6feb;
+  border-color: #58a6ff;
+}
+
+.formControls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.fieldLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #b4c2dc;
+}
+
+.select {
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #0d1321;
+  color: #f0f4fc;
+  font-size: 0.85rem;
+}
+
+.range {
+  width: 100%;
+  accent-color: #79c0ff;
+}
+
+.fieldCheckbox {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.statusBar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(8, 12, 22, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.statusMetrics {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.metricItem {
+  display: flex;
+  gap: 0.45rem;
+  align-items: baseline;
+  font-size: 0.84rem;
+}
+
+.metricDt {
+  color: #9cb0d1;
+  font-weight: 600;
+}
+
+.metricDd {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+  color: #7ee787;
+}
+
+.statusText {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #c9d5ea;
+}
+
+.keyboardViewport {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0.25rem 0.75rem;
+  border-radius: 12px;
+  background: #080c16;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.keyboardTrack {
+  --white-key-w: 32px;
+  --white-key-h: 176px;
+  --black-key-w: 20px;
+  --black-key-h: 108px;
+  position: relative;
+  display: flex;
+  width: calc(52 * var(--white-key-w));
+  height: var(--white-key-h);
+  user-select: none;
+}
+
+.whiteKey {
+  position: relative;
+  flex: 0 0 var(--white-key-w);
+  width: var(--white-key-w);
+  height: var(--white-key-h);
+  padding: 0 0 0.45rem;
+  border: 1px solid #9aa8c2;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(180deg, #ffffff 0%, #e9eef7 100%);
+  color: #1c2434;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1;
+  touch-action: manipulation;
+}
+
+.whiteKey.keyPressed {
+  background: linear-gradient(180deg, #a5d6ff 0%, #58a6ff 100%);
+  color: #081221;
+  transform: translateY(2px);
+}
+
+.blackKey {
+  position: absolute;
+  top: 0;
+  left: calc(var(--white-index) * var(--white-key-w) + var(--white-key-w) - (var(--black-key-w) / 2));
+  width: var(--black-key-w);
+  height: var(--black-key-h);
+  padding: 0 0 0.35rem;
+  border: 1px solid #0a0e17;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(180deg, #2b3344 0%, #101521 100%);
+  color: #dce6f7;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  touch-action: manipulation;
+}
+
+.blackKey.keyPressed {
+  background: linear-gradient(180deg, #ffd15c 0%, #e0911f 100%);
+  color: #111726;
+  transform: translateY(2px);
+}
+
+.whiteKey:focus-visible,
+.blackKey:focus-visible {
+  outline: 3px solid #ffd15c;
+  outline-offset: -3px;
+  z-index: 4;
+}
+
+.keyLabel {
+  font-size: 0.62rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .formControls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .pianoShell {
+    padding: 0.85rem;
+  }
+
+  .title {
+    font-size: 1.1rem;
+  }
+
+  .formControls {
+    grid-template-columns: 1fr;
+  }
+}
