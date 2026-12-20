@@ -24,7 +24,7 @@
 
 ## Phase 2: In-Class Sprint 2 (Reactive `useState` & Event Delegation)
 
-- [x] **2.1 Hook Runtime (`useState` store & cursor)**: Set up `stateStore`, `cursor`, `setRenderer`, and `resetCursor` (ready for `useState`).
+- [x] **2.1 Hook Runtime (`useState`)**: Implemented `stateStore`, `cursor`, `setRenderer`, `resetCursor`, and `useState` with functional updates and `Object.is` bailout.
 - **2.2 VDOM Diffing / Reconciliation**: Implement keyed child diffing and minimal DOM patching (`patch`) to preserve focus and input state.
 - **2.3 Root Event Delegation**: Implement single root listener delegating click, input, and `keydown` events via `data-*` action attributes.
 - **2.4 Interactive Verification**: Build a reactive counter/list demo with stable keys and zero inline handlers.

@@ -19,3 +19,34 @@ export function setRenderer(rerenderFn) {
 export function resetCursor() {
   cursor = 0;
 }
+
+/**
+ * Read and update a state slot at the current hook cursor.
+ *
+ * @template T
+ * @param {T} initialValue
+ * @returns {[T, (nextValue: T | ((prev: T) => T)) => void]}
+ */
+export function useState(initialValue) {
+  const currentCursor = cursor;
+
+  if (stateStore[currentCursor] === undefined) {
+    stateStore[currentCursor] = initialValue ?? undefined;
+  }
+
+  const setState = (nextValue) => {
+    const resolvedValue =
+      typeof nextValue === 'function'
+        ? nextValue(stateStore[currentCursor])
+        : nextValue;
+
+    if (!Object.is(stateStore[currentCursor], resolvedValue)) {
+      stateStore[currentCursor] = resolvedValue;
+      triggerRender();
+    }
+  };
+
+  cursor++;
+  return [stateStore[currentCursor], setState];
+}
+
