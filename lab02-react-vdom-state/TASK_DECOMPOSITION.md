@@ -27,7 +27,7 @@
 - [x] **2.1 Hook Runtime (`useState`)**: Implemented `stateStore`, `cursor`, `setRenderer`, `resetCursor`, and `useState` with functional updates and `Object.is` bailout.
 - **2.2 VDOM Diffing / Reconciliation**: Implement keyed child diffing and minimal DOM patching (`patch`) to preserve focus and input state.
 - [x] **2.3 Root Event Delegation**: Implemented `setupEventDelegation(rootContainer)` for `click`, `input`, `keydown`, and `change` via `__vnode.props` traversal.
-- **2.4 Interactive Verification**: Build a reactive counter/list demo with stable keys and zero inline handlers.
+- [x] **2.4 Interactive Verification**: Built `TaskManagerApp.js` with stable UUID keys, add/toggle/filter (`ALL`, `ACTIVE`, `DONE`), semantic HTML, and root Event Delegation.
 
 ---
 
