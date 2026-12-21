@@ -26,6 +26,7 @@
   border-color: var(--accent);
 }
 
+.drum-pad.active,
 .drum-pad.is-active,
 .drum-pad[data-active="true"] {
   transform: scale(0.96);
