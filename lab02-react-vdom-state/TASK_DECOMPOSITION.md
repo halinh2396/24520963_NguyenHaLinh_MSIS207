@@ -7,9 +7,9 @@
 
 ## Phase 0: Setup & Contracts
 
-- **0.1 Project Initialization**: Initialize clean Vite + Vanilla JS project in `lab02-react-vdom-state/` with `package.json`, `index.html`, `src/main.js`, and `src/styles/main.css`.
-- **0.2 Engineering Rules**: Create `project-rules.md` with banned anti-patterns, mandatory standards, and student metadata.
-- **0.3 Work Breakdown Structure**: Create `TASK_DECOMPOSITION.md` covering Phases 0 through 7.
+- [x] **0.1 Project Initialization**: Initialize clean Vite + Vanilla JS project in `lab02-react-vdom-state/` with `package.json`, `index.html`, `src/main.js`, and `src/styles/main.css`.
+- [x] **0.2 Engineering Rules**: Create `project-rules.md` with banned anti-patterns, mandatory standards, and student metadata.
+- [x] **0.3 Work Breakdown Structure**: Create `TASK_DECOMPOSITION.md` covering Phases 0 through 7.
 
 ---
 
@@ -73,7 +73,7 @@
 
 ## Phase 7: AI Failure Mode Audit & Final Verification
 
-- **7.1 Anti-Pattern Scan**: Audit the codebase to confirm zero occurrences of `var`, `keypress`, `keyCode`, `innerHTML`, `onclick=`, `setInterval` countdowns, `key={index}`, `key={Math.random()}`, or `div`-soup.
-- **7.2 Accessibility & Semantic Audit**: Verify landmark structure, keyboard-only navigation, and `aria-*` correctness.
-- **7.3 Build & Runtime Verification**: Run `npm run build` and verify zero console errors or warnings across all modules.
-- **7.4 Documentation & Commit History Check**: Confirm Conventional Commits history and simple English across all files.
+- [x] **7.1 Anti-Pattern Scan**: Audited `src/` and `index.html` for zero `var`, `keypress`, `keyCode`, `innerHTML`, `onclick=`, `setInterval` countdowns, or unstable keys, and documented 4 failure modes in `AI_FAILURE_AUDIT.md`.
+- [x] **7.2 Accessibility & Semantic Audit**: Verified landmark structure, keyboard-only navigation, and `aria-*` attributes across all modules.
+- [x] **7.3 Build & Runtime Verification**: Verified `npm run build`, `src/core/performance.test.js`, and `src/hw3/hw3.test.js` pass with zero errors.
+- [x] **7.4 Documentation & Commit History Check**: Created `README.md` and confirmed Conventional Commits history and simple English across all files.
