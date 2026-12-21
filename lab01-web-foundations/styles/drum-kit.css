@@ -1,0 +1,66 @@
+.drum-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-md);
+  list-style: none;
+}
+
+.drum-pad {
+  width: 100%;
+  min-height: 7rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  transition: transform 0.08s ease, border-color 0.08s ease, background-color 0.08s ease;
+}
+
+.drum-pad:hover {
+  background-color: var(--bg-primary);
+  border-color: var(--accent);
+}
+
+.drum-pad.is-active,
+.drum-pad[data-active="true"] {
+  transform: scale(0.96);
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.drum-pad kbd {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: inherit;
+}
+
+.drum-pad span {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.recorder-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  list-style: none;
+}
+
+.recorder-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#recorder-status {
+  padding: var(--space-md);
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+}

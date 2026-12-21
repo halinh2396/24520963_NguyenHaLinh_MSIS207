@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self';">
+  <meta name="description" content="Interactive Web Audio Drum Kit with keyboard shortcuts and FIFO beat recorder by Nguyen Ha Linh.">
+  <title>Nguyen Ha Linh — Web Audio Drum Kit</title>
+  <link rel="stylesheet" href="../styles/reset.css">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <link rel="stylesheet" href="../styles/drum-kit.css">
+  <script src="../scripts/theme.js" defer></script>
+  <script src="../scripts/drum-kit.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header role="banner">
+    <h1>Nguyen Ha Linh — Web Audio Drum Kit</h1>
+    <p>Press keys A, S, D, F, J, K or tap a pad to play sounds.</p>
+    <nav role="navigation" aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="../index.html">Back to Portfolio</a></li>
+        <li><a href="event-hub.html">Event Hub</a></li>
+      </ul>
+      <button type="button" id="theme-btn" aria-pressed="false">Toggle Theme</button>
+    </nav>
+  </header>
+
+  <main id="main-content" role="main">
+    <section id="drum-kit" aria-labelledby="pads-heading">
+      <h2 id="pads-heading">Drum Pads</h2>
+      <ul class="drum-grid" aria-label="Drum sound pads">
+        <li>
+          <button type="button" class="drum-pad" data-key="a" data-sound="../assets/sounds/kick.wav">
+            <kbd>A</kbd>
+            <span>Kick</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="drum-pad" data-key="s" data-sound="../assets/sounds/snare.wav">
+            <kbd>S</kbd>
+            <span>Snare</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="drum-pad" data-key="d" data-sound="../assets/sounds/hihat.wav">
+            <kbd>D</kbd>
+            <span>Hi-Hat</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="drum-pad" data-key="f" data-sound="../assets/sounds/tom.wav">
+            <kbd>F</kbd>
+            <span>Tom</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="drum-pad" data-key="j" data-sound="../assets/sounds/clap.wav">
+            <kbd>J</kbd>
+            <span>Clap</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="drum-pad" data-key="k" data-sound="../assets/sounds/ride.wav">
+            <kbd>K</kbd>
+            <span>Ride</span>
+          </button>
+        </li>
+      </ul>
+    </section>
+
+    <section id="beat-recorder" aria-labelledby="recorder-heading">
+      <h2 id="recorder-heading">Beat Recorder</h2>
+      <menu class="recorder-controls">
+        <li><button type="button" id="record-btn" aria-pressed="false">Record</button></li>
+        <li><button type="button" id="play-btn" disabled>Play</button></li>
+        <li><button type="button" id="clear-btn" disabled>Clear</button></li>
+      </menu>
+      <p id="recorder-status" aria-live="polite">Recorder ready. Press Record to capture a beat.</p>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p>&copy; 2026 Nguyen Ha Linh (24520963) — UIT (VNUHCM), Faculty of Information Systems.</p>
+    <p><a href="../index.html">Return to Home</a></p>
+  </footer>
+</body>
+</html>
