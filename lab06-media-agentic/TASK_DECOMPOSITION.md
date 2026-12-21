@@ -1,4 +1,4 @@
-# TASK DECOMPOSITION — UIT-S3T Lab 6 (Up to Exercise 2.1)
+# TASK DECOMPOSITION — UIT-S3T Lab 6 (Waves 0–9, Up to Exercise 3.2)
 
 **Student:** Nguyễn Hà Linh — MSSV: `24520963`  
 **Course:** MSIS207 — Phát triển ứng dụng web (UIT - VNUHCM)  
@@ -43,3 +43,24 @@ Implement Lab 6 from **Wave 0** through **Exercise 2.1** (including **Sprints 1�
 - **Subtask 5.1:** Add Vitest unit & contract tests in `tests/lab6.test.ts` covering Zod schemas, magic-byte validation, `useSocialFeed` deduplication logic, MCP `isError: true` frames, and HTTP `403` Origin guard.
 - **Subtask 5.2:** Run `npm run typecheck`, `npm run lint`, `npm run test`, `npm run build`, update `AI_FAILURE_AUDIT.md` & `TASK_DECOMPOSITION.md` with verification results.
 - **Commit:** `test(lab6): add Vitest contracts and finalize AI_FAILURE_AUDIT.md up to Ex 2.1`
+
+### Wave 6 — Exercise 2.2: Bounded `ToolLoopAgent` & Approval Gate
+- **Subtask 6.1:** Update `TASK_DECOMPOSITION.md` to plan Waves 6–9 (Ex 2.2, Sprint 3, Ex 3.1, and Ex 3.2).
+- **Subtask 6.2:** Create `agent/qaAgent.ts` with a bounded `ToolLoopAgent` (`stopWhen: isStepCount(20)` and `toolApproval: { applyPatch: 'user-approval' }`) and typed tool wrappers for `check_env_leaks`, `audit_wcag_buttons`, and gated `applyPatch` (no `maxSteps`, no unapproved file writes).
+- **Subtask 6.3:** Add unit tests in `tests/lab6.test.ts` for `stopWhen` step bounds and the `toolApproval` gate.
+- **Commit:** `feat(ex2.2): add bounded ToolLoopAgent with stopWhen and user-approval gate`
+
+### Wave 7 — Sprint 3: Evidence QA Agent Workflow & UI Integration
+- **Subtask 7.1:** Connect the QA agent loop to scan `src/` and `server/` for secret leaks and WCAG button issues.
+- **Subtask 7.2:** Display audit findings and pending patch proposals in the UI with explicit user-approval controls.
+- **Commit:** `feat(sprint3): integrate QA agent audit findings and approval flow`
+
+### Wave 8 — Exercise 3.1: W3C WebMCP Browser Tool Registration
+- **Subtask 8.1:** Register browser tools on `navigator.modelContext.registerTool` with Zod v4 schemas for evidence search and audit inspection.
+- **Subtask 8.2:** Add unit tests for WebMCP tool registration and input validation.
+- **Commit:** `feat(ex3.1): register WebMCP tools with Zod schemas`
+
+### Wave 9 — Exercise 3.2: HITL Consent Gate, `llms.txt` & Final Audit
+- **Subtask 9.1:** Add a Human-in-the-Loop (HITL) consent dialog for WebMCP actions and publish `public/llms.txt`.
+- **Subtask 9.2:** Run full verification (`typecheck`, `lint`, `test`, `build`) and finalize `AI_FAILURE_AUDIT.md`.
+- **Commit:** `feat(ex3.2): add HITL WebMCP consent gate, llms.txt and final audit`

@@ -6,6 +6,7 @@ import { validateImageMagicBytes } from '../server/middleware/magicBytes';
 import { SignRequestSchema } from '../server/routes/media';
 import { validateStreamableHttpOrigin } from '../packages/mcp-audit-server/src/httpGuard';
 import { auditWcagButtons, scanEnvLeaks } from '../packages/mcp-audit-server/src/scanner';
+import { isStepCount, qaAgent, type AgentActionStep } from '../agent/qaAgent';
 
 describe('Lab 6 (Ex 0.1 - 2.1) Production Contracts', () => {
   it('validates PostSchema and rejects malformed payloads', () => {
@@ -79,5 +80,32 @@ describe('Lab 6 (Ex 0.1 - 2.1) Production Contracts', () => {
     const wcagViolations = await auditWcagButtons(srcDir);
     expect(leaks).toEqual([]);
     expect(wcagViolations).toEqual([]);
+  });
+
+  it('configures qaAgent with stopWhen isStepCount(20) and applyPatch user-approval gate', async () => {
+    expect(qaAgent.config.toolApproval.applyPatch).toBe('user-approval');
+    expect(qaAgent.config.stopWhen({ stepCount: 19 })).toBe(false);
+    expect(qaAgent.config.stopWhen({ stepCount: 20 })).toBe(true);
+    expect(isStepCount(20)({ stepCount: 20 })).toBe(true);
+
+    const blocked = await qaAgent.invokeTool('applyPatch', {
+      filePath: 'src/App.tsx',
+      summary: 'Propose label update',
+      diffPreview: '- old\n+ new',
+    });
+    expect(blocked.blockedByApproval).toBe(true);
+    expect(blocked.result).toMatchObject({
+      status: 'pending-user-approval',
+      written: false,
+    });
+
+    const srcDir = path.resolve(process.cwd(), 'src');
+    const planned: AgentActionStep[] = Array.from({ length: 25 }, () => ({
+      tool: 'check_env_leaks',
+      input: { dir: srcDir },
+    }));
+    const runSummary = await qaAgent.run(planned);
+    expect(runSummary.stepsExecuted).toBe(20);
+    expect(runSummary.stoppedByBound).toBe(true);
   });
 });
