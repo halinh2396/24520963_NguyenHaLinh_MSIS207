@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self';">
+  <meta name="description" content="UIT Tech & Web Engineering Hub 2027 event countdown and registration portal hosted by Nguyen Ha Linh.">
+  <title>UIT Tech & Web Engineering Hub 2027 — Event Hub</title>
+  <link rel="stylesheet" href="../styles/reset.css">
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <script src="../scripts/theme.js" defer></script>
+  <script src="../scripts/event-hub.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header role="banner">
+    <h1>UIT Tech &amp; Web Engineering Hub 2027 — Hosted by Nguyen Ha Linh</h1>
+    <p>University of Information Technology (UIT - VNUHCM) | June 1, 2027 (09:00 UTC)</p>
+    <nav role="navigation" aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="../index.html">Back to Portfolio</a></li>
+        <li><a href="drum-kit.html">Drum Kit</a></li>
+        <li><a href="#countdown-section">Countdown</a></li>
+        <li><a href="#registration-section">Register</a></li>
+      </ul>
+      <button type="button" id="theme-btn" aria-pressed="false">Toggle Theme</button>
+    </nav>
+  </header>
+
+  <main id="main-content" role="main">
+    <section id="countdown-section" aria-labelledby="countdown-heading" data-target-utc="2027-06-01T09:00:00Z">
+      <h2 id="countdown-heading">Event Countdown (UTC)</h2>
+      <p>Target kickoff: <time datetime="2027-06-01T09:00:00Z">2027-06-01 09:00:00 UTC</time></p>
+      <ul class="skills-grid" aria-label="Time remaining until event kickoff">
+        <li>
+          <output id="cd-days">00</output>
+          <span>Days</span>
+        </li>
+        <li>
+          <output id="cd-hours">00</output>
+          <span>Hours</span>
+        </li>
+        <li>
+          <output id="cd-mins">00</output>
+          <span>Minutes</span>
+        </li>
+        <li>
+          <output id="cd-secs">00</output>
+          <span>Seconds</span>
+        </li>
+      </ul>
+      <p id="cd-status" aria-live="polite">Calculating remaining time...</p>
+    </section>
+
+    <section id="registration-section" aria-labelledby="registration-heading">
+      <h2 id="registration-heading">Participant Registration</h2>
+      <form id="hub-form" data-state="idle" action="#" method="POST">
+        <p>
+          <label for="reg-name">Full Name</label>
+          <input
+            type="text"
+            id="reg-name"
+            name="fullName"
+            required
+            minlength="3"
+            aria-describedby="reg-name-hint"
+          >
+          <small id="reg-name-hint">Enter at least 3 characters.</small>
+        </p>
+
+        <p>
+          <label for="reg-email">Student Email</label>
+          <input
+            type="email"
+            id="reg-email"
+            name="email"
+            required
+            aria-describedby="reg-email-hint"
+          >
+          <small id="reg-email-hint">Example: 24520963@gm.uit.edu.vn</small>
+        </p>
+
+        <p>
+          <label for="reg-track">Session Track</label>
+          <select id="reg-track" name="track" required>
+            <option value="">Select a track</option>
+            <option value="web-foundations">Semantic Web &amp; Accessibility</option>
+            <option value="frontend-state">Resilient UI &amp; State Machines</option>
+            <option value="web-audio">Browser Media &amp; Web Audio</option>
+          </select>
+        </p>
+
+        <button type="submit">Register Now</button>
+      </form>
+
+      <section id="form-feedback" aria-labelledby="feedback-heading" aria-live="polite">
+        <h3 id="feedback-heading">Registration Status</h3>
+        <p id="feedback-message">Complete the form above to reserve your seat.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p>&copy; 2026 Nguyen Ha Linh (24520963) — UIT (VNUHCM), Faculty of Information Systems.</p>
+    <p><a href="../index.html">Return to Home</a></p>
+  </footer>
+</body>
+</html>
