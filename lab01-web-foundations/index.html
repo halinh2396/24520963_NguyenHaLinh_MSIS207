@@ -118,6 +118,23 @@
       </article>
     </section>
 
+    <section id="live-status" aria-labelledby="live-status-heading" aria-live="polite">
+      <h2 id="live-status-heading">Live Status Feed</h2>
+      <menu class="status-controls">
+        <li><button type="button" id="btn-load-data">Load Data</button></li>
+        <li><button type="button" id="btn-simulate-empty">Simulate Empty</button></li>
+        <li><button type="button" id="btn-simulate-error">Simulate Error</button></li>
+      </menu>
+      <article id="status-container" data-state="loading">
+        <h3>Recent Updates</h3>
+        <ul class="skeleton-list" aria-label="Loading updates">
+          <li class="skeleton-item"></li>
+          <li class="skeleton-item"></li>
+          <li class="skeleton-item"></li>
+        </ul>
+      </article>
+    </section>
+
     <section id="contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading">Contact Me</h2>
       <form action="#" method="POST">
