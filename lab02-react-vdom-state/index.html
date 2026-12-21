@@ -3,16 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lab 02 - React VDOM & State Engine</title>
-    <link rel="stylesheet" href="/src/styles/main.css" />
+    <title>Lab 02 — VDOM, Reactive State &amp; High-Concurrency UI</title>
   </head>
   <body>
-    <main id="app">
-      <section aria-labelledby="app-title">
-        <h1 id="app-title">Lab 02: Virtual DOM &amp; State Engine</h1>
-        <p>Project setup complete. Ready for Sprint 1.</p>
-      </section>
-    </main>
+    <header class="shell-header">
+      <hgroup class="shell-header-inner">
+        <h1>Lab 02: Virtual DOM &amp; Reactive State Engine</h1>
+        <p class="shell-student">Nguyen Ha Linh | 24520963 | UIT MSIS207</p>
+      </hgroup>
+      <nav id="shell-nav" class="shell-nav" aria-label="Lab Modules">
+        <button type="button" class="nav-tab" data-module="sprint1" aria-pressed="false">
+          Sprint 1: VDOM
+        </button>
+        <button type="button" class="nav-tab" data-module="sprint2" aria-pressed="false">
+          Sprint 2: Task Manager
+        </button>
+        <button type="button" class="nav-tab" data-module="sprint3" aria-pressed="false">
+          Sprint 3: 4-State FSM
+        </button>
+        <button type="button" class="nav-tab" data-module="hw1" aria-pressed="false">
+          HW1: WCAG DataGrid
+        </button>
+        <button type="button" class="nav-tab" data-module="hw2" aria-pressed="false">
+          HW2: Audio Queue
+        </button>
+        <button type="button" class="nav-tab" data-module="hw3" aria-pressed="true">
+          HW3: Flash-Sale 11.11
+        </button>
+      </nav>
+    </header>
+
+    <section id="module-stage" class="shell-stage" aria-label="Active Module Workspace"></section>
+
+    <footer class="shell-footer">
+      <p>Nguyen Ha Linh | 24520963 | UIT MSIS207 — Web Application Development</p>
+    </footer>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

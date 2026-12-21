@@ -21,6 +21,14 @@ export function resetCursor() {
 }
 
 /**
+ * Clear all stored hook slots when switching between root modules.
+ */
+export function clearStateStore() {
+  stateStore.length = 0;
+  cursor = 0;
+}
+
+/**
  * Read and update a state slot at the current hook cursor.
  *
  * @template T

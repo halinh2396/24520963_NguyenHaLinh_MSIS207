@@ -60,14 +60,14 @@
 
 ## Phase 6: HW3 (High-Concurrency Flash-Sale Engine - 8+ commits)
 
-- **6.1 Commit 1 - Domain Model & Seed Catalog**: Define flash-sale item schema, stock counters, and deadline timestamps.
-- **6.2 Commit 2 - Timestamp-Driven Countdown (`rAF`)**: Implement drift-free countdown timer using `requestAnimationFrame` and target timestamps (no `setInterval`).
-- **6.3 Commit 3 - Optimistic UI & 4-State Checkout FSM**: Transition item state through `AVAILABLE`, `RESERVING`, `PURCHASED`, and `SOLD_OUT` / `FAILED`.
-- **6.4 Commit 4 - Concurrency Lock & Request Queue**: Prevent double-submit race conditions and serialize concurrent purchase requests.
-- **6.5 Commit 5 - Simulated Stock Contention & Rollback**: Handle out-of-stock responses with clean state rollback and user feedback.
-- **6.6 Commit 6 - Live Activity Feed with Windowing**: Display recent flash-sale events using stable keys and virtualized/capped rendering.
-- **6.7 Commit 7 - Root Event Delegation & Keyboard Shortcuts**: Route all buy/filter actions through root delegation with accessible keyboard support.
-- **6.8 Commit 8 - Stress Test & Metrics Panel**: Add a burst-click simulation control and render live latency/success/rollback metrics.
+- [x] **6.1 Commit 1 - Domain Model & Seed Catalog**: Defined Vietnam 11.11 Mega-Sale items and buyer profile in `src/hw3/catalog.js`.
+- [x] **6.2 Commit 2 - Timestamp-Driven Countdown (`rAF`)**: Implemented `createAntiDriftTimer` in `src/hw3/antiDriftTimer.js` using `Date.now()` and `requestAnimationFrame`.
+- [x] **6.3 Commit 3 - Optimistic UI & 4-State Checkout FSM**: Implemented `inventoryFsm.js` for reservation, lock expiry rollback, and checkout confirmation.
+- [x] **6.4 Commit 4 - Concurrency Lock & Request Queue**: Implemented `StockLockCoordinator` and `runConcurrencyBurst` in `src/hw3/concurrencySim.js`.
+- [x] **6.5 Commit 5 - Flash-Sale UI & Reservation Controls**: Created `FlashSaleApp.js` with countdown, product cards, and Reserve/Checkout/Release actions.
+- [x] **6.6 Commit 6 - Accessible Flash-Sale Styling**: Created `flashsale.css` with WCAG AA contrast, lock-expiry progress bar, and responsive grid.
+- [x] **6.7 Commit 7 - Unit & Concurrency Tests**: Added `hw3.test.js` verifying FSM invariants, lock expiry, sold-out guard, and zero negative stock.
+- [x] **6.8 Commit 8 - Unified Navigation Shell**: Wired Sprints 1–3 and HW1–HW3 into `index.html` and `src/main.js` with student header/footer.
 
 ---
 
