@@ -44,7 +44,7 @@
 
 - **4.1 Semantic Table Structure**: Build `<table role="grid">` with `<thead>`, `<tbody>`, `scope="col"`, and `aria-sort`.
 - **4.2 Keyboard Navigation**: Implement `keydown` + `e.key` roving tabindex (`ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight`, `Home`, `End`, `Enter`, `Space`).
-- **4.3 Sorting, Filtering & Live Announcements**: Add column sorting, search filtering, and `aria-live="polite"` status updates.
+- [x] **4.3 Sorting, Filtering & Live Announcements (Logic)**: Implemented pure `filterRows`, `sortRows`, `nextSortDirection`, `paginateRows`, and 24 UIT records in `dataGridLogic.js`.
 - **4.4 WCAG 2.2 AA Contrast & Focus**: Ensure visible `:focus-visible` outlines, 4.5:1 text contrast, and >= 24x24px target sizes.
 
 ---
