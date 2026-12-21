@@ -1,3 +1,5 @@
+import * as fs from 'node:fs/promises';
+import * as os from 'node:os';
 import * as path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { mergeDeltaPost } from '../src/hooks/useSocialFeed';
@@ -107,5 +109,35 @@ describe('Lab 6 (Ex 0.1 - 2.1) Production Contracts', () => {
     const runSummary = await qaAgent.run(planned);
     expect(runSummary.stepsExecuted).toBe(20);
     expect(runSummary.stoppedByBound).toBe(true);
+  });
+
+  it('detects planted secret/Heroku URL and clickable div defects via audit tools', async () => {
+    const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'lab6-defect-'));
+    try {
+      await fs.writeFile(
+        path.join(tempDir, 'leaks.ts'),
+        [
+          "const legacyApi = 'https://legacy-s3t-demo.herokuapp.com/upload';",
+          "const R2_SECRET_ACCESS_KEY = 'planted_test_secret_value';",
+          'export { legacyApi, R2_SECRET_ACCESS_KEY };',
+        ].join('\n'),
+        'utf8',
+      );
+      await fs.writeFile(
+        path.join(tempDir, 'BadButton.tsx'),
+        'export const BadButton = () => <div onClick={() => {}}>Submit</div>;\n',
+        'utf8',
+      );
+
+      const leaks = await scanEnvLeaks(tempDir);
+      const wcagViolations = await auditWcagButtons(tempDir);
+
+      expect(leaks.map((f) => f.rule)).toEqual(
+        expect.arrayContaining(['DEAD_HEROKU_URL', 'HARDCODED_SECRET_KEY']),
+      );
+      expect(wcagViolations.map((v) => v.rule)).toContain('NON_SEMANTIC_CLICKABLE_DIV');
+    } finally {
+      await fs.rm(tempDir, { recursive: true, force: true });
+    }
   });
 });
