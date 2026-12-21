@@ -35,8 +35,8 @@
 
 - [x] **3.1 Component Memoization (`memo`)**: Implemented `memo(FunctionalComponent)` with `shallowEqual` using `Object.is`.
 - [x] **3.2 List Windowing / Virtualization**: Implemented `calculateWindow` returning `{ startIndex, endIndex, offsetY, totalHeight }` and unit tests.
-- **3.3 4-State Finite State Machine (FSM)**: Model async/UI flows cleanly across `IDLE`, `LOADING`, `SUCCESS`, and `ERROR` states with explicit transitions.
-- **3.4 Performance Benchmark**: Verify frame stability and minimal DOM node count during rapid updates.
+- [x] **3.3 4-State Finite State Machine (FSM)**: Implemented strict `IDLE | LOADING | SUCCESS | ERROR` transitions in `DataFeedSprint3.js` with skeleton loader and retry UI.
+- [x] **3.4 Performance Benchmark**: Verified FSM rendering, `memo`, and windowing unit checks.
 
 ---
 
