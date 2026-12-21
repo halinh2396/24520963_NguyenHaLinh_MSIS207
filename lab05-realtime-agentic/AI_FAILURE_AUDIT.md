@@ -1,6 +1,6 @@
 # AI FAILURE AUDIT — UIT-S3T Lab 5 (`AI_FAILURE_AUDIT.md`)
 
-**Student:** Nguyễn Hà Linh (`24520963`) — UIT-VNUHCM, MSIS207  
+**Student:** Nguyen Ha Linh (`24520963`) | **Email:** `24520963@gm.uit.edu.vn` | **Course:** UIT MSIS207  
 **Audit Protocol:** Document every AI hallucination or misleading prompt trap encountered during Lab 5 Exercises & Homeworks 1–3, including the triggering prompt, root cause engineering analysis, and the verified manual production code fix.
 
 ---

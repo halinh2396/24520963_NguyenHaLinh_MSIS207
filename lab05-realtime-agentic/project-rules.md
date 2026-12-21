@@ -1,6 +1,6 @@
 # UIT-S3T Lab 5 Project Rules (`project-rules.md`)
 
-**Student:** Nguyễn Hà Linh (`24520963`) — UIT-VNUHCM, MSIS207  
+**Student:** Nguyen Ha Linh (`24520963`) | **Email:** `24520963@gm.uit.edu.vn` | **Course:** UIT MSIS207  
 **Instructor:** MSc. Trần Vĩnh Khiêm — Smart Software System Team (S3T)  
 **Philosophy:** *"HTML is the foundation. CSS enhances presentation. JavaScript enhances behavior. AI enhances the developer."*
 
@@ -13,7 +13,7 @@
 - **Strict Cleanup:** Every `IntersectionObserver`, `AbortController`, WebSocket/Pusher subscription, and `navigator.modelContext.registerTool` must have an explicit cleanup teardown on unmount.
 
 ## 2. 60fps Media & Modern CSS Rules
-- **No Deprecated UI Packages:** Banned: `react-ticker`, `react-virtualized-legacy`, `@material-ui/core` (MUI v4), `styled-components`, `phosphor-react`.
+- **No Deprecated UI / Legacy Packages:** Banned: `react-ticker`, `react-virtualized-legacy`, `@material-ui/core` (MUI v4), `styled-components`, `phosphor-react`, and legacy `firebase` v8 (`firebase.*` global namespace).
 - **Required Standards:** Use CSS `100dvh`, `scroll-snap-type: y mandatory`, `object-fit: cover`, `@keyframes marquee` with `translate3d()`, `@media (prefers-reduced-motion: reduce)`, `@container` queries (600px breakpoint), and `lucide-react` icons.
 - **WCAG 2.2 AA:** Minimum `44x44px` interactive touch targets, `>= 4.5:1` text-to-bubble contrast, semantic `<button>` with `aria-pressed` / `aria-expanded`, and `aria-live="polite"` for live updates.
 

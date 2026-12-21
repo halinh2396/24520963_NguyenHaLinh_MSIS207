@@ -1,7 +1,7 @@
 # TASK DECOMPOSITION — UIT-S3T Lab 5: Exercises & Homeworks 1–3
 
-**Student:** Nguyễn Hà Linh — MSSV: `24520963`  
-**Course:** MSIS207 — Phát triển ứng dụng web (UIT - VNUHCM)  
+**Student:** Nguyen Ha Linh — Student ID: `24520963` — Email: `24520963@gm.uit.edu.vn`  
+**Course:** UIT MSIS207 — Phát triển ứng dụng web (UIT - VNUHCM)  
 **Repository:** `https://github.com/halinh2396/24520963_NguyenHaLinh_MSIS207`  
 **Project Directory:** `lab05-realtime-agentic/`
 
