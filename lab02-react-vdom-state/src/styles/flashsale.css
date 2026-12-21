@@ -1,0 +1,206 @@
+.flash-sale-main {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  color: #111827;
+}
+
+.flash-sale-header {
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+  background-color: #111827;
+  color: #ffffff;
+}
+
+.flash-sale-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.buyer-badge {
+  margin: 0 0 0.5rem;
+  color: #e5e7eb;
+  font-weight: 500;
+}
+
+.countdown-row {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fde68a;
+}
+
+.flash-sale-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.flash-sale-status {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid #1d4ed8;
+  background-color: #eff6ff;
+  color: #1e3a8a;
+  font-weight: 600;
+  font-size: 0.875rem;
+  flex: 1 1 16rem;
+}
+
+.burst-report {
+  padding: 1rem;
+  border: 2px solid #0f766e;
+  border-radius: 0.5rem;
+  background-color: #f0fdfa;
+  color: #134e4a;
+}
+
+.burst-report h2 {
+  margin: 0 0 0.375rem;
+  font-size: 1.0625rem;
+}
+
+.burst-report p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.product-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+.product-card {
+  position: relative;
+  padding: 1rem;
+  border: 2px solid #d1d5db;
+  border-radius: 0.5rem;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.product-card.state-reserved {
+  border-color: #b45309;
+  background-color: #fffbeb;
+}
+
+/* Lock-expiry progress bar shown while a 10s optimistic reservation is active */
+.product-card.state-reserved::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 0.3125rem;
+  width: 100%;
+  background-color: #b45309;
+  transform-origin: left center;
+  animation: lock-expiry-bar 10s linear forwards;
+}
+
+@keyframes lock-expiry-bar {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.product-card.state-confirmed {
+  border-color: #15803d;
+  background-color: #f0fdf4;
+}
+
+.product-card.state-sold_out {
+  border-color: #6b7280;
+  background-color: #f3f4f6;
+}
+
+.product-badge {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 0.25rem;
+  background-color: #1e3a8a;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.product-name {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  color: #111827;
+}
+
+.product-prices {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: #991b1b;
+}
+
+.product-prices del {
+  color: #4b5563;
+  font-size: 0.875rem;
+}
+
+.product-stock,
+.product-state {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  color: #1f2937;
+}
+
+.product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.fs-btn {
+  min-height: 2.5rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.fs-btn:disabled {
+  background-color: #e5e7eb;
+  color: #4b5563;
+  cursor: not-allowed;
+}
+
+.fs-btn-burst {
+  background-color: #1f2937;
+  color: #ffffff;
+}
+
+.fs-btn-reserve {
+  background-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.fs-btn-checkout {
+  background-color: #15803d;
+  color: #ffffff;
+}
+
+.fs-btn-release {
+  background-color: #b91c1c;
+  color: #ffffff;
+}
+
+.flash-sale-main button:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 2px;
+}
