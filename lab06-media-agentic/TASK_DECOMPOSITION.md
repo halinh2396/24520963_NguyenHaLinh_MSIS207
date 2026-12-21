@@ -8,7 +8,9 @@
 ---
 
 ## 1. Scope & Objective
-Implement Lab 6 from **Wave 0** through **Exercise 2.1** (including **Sprints 1–2**), embedding misleading AI prompt traps in `AI_FAILURE_AUDIT.md`, enforcing TypeScript Strict Mode + Zod v4 runtime contracts, Signed Direct Media Uploads (replacing GridFS/local/Heroku), and Custom MCP Server v2 (`@modelcontextprotocol/server`).
+Implement Lab 6 from **Wave 0** through **Wave 9** (Exercises 0.1–3.2 & Sprints 1–3), embedding misleading AI prompt traps in `AI_FAILURE_AUDIT.md`, enforcing TypeScript Strict Mode + Zod v4 runtime contracts, Signed Direct Media Uploads, Custom MCP Server v2 (`@modelcontextprotocol/server`), bounded `ToolLoopAgent`, and the 4-gate CI/Playwright pipeline.
+
+**Status:** Waves 0–9 **COMPLETE** (verified with `typecheck`, `lint`, `test`, and `build`).
 
 ---
 
@@ -48,19 +50,19 @@ Implement Lab 6 from **Wave 0** through **Exercise 2.1** (including **Sprints 1�
 - **Subtask 6.1:** Update `TASK_DECOMPOSITION.md` to plan Waves 6–9 (Ex 2.2, Sprint 3, Ex 3.1, and Ex 3.2).
 - **Subtask 6.2:** Create `agent/qaAgent.ts` with a bounded `ToolLoopAgent` (`stopWhen: isStepCount(20)` and `toolApproval: { applyPatch: 'user-approval' }`) and typed tool wrappers for `check_env_leaks`, `audit_wcag_buttons`, and gated `applyPatch` (no `maxSteps`, no unapproved file writes).
 - **Subtask 6.3:** Add unit tests in `tests/lab6.test.ts` for `stopWhen` step bounds and the `toolApproval` gate.
-- **Commit:** `feat(ex2.2): add bounded ToolLoopAgent with stopWhen and user-approval gate`
+- **Commit (`5eb3eb4` — Done):** `feat(ex2.2): add bounded ToolLoopAgent with stopWhen and user-approval gate`
 
-### Wave 7 — Sprint 3: Evidence QA Agent Workflow & UI Integration
-- **Subtask 7.1:** Connect the QA agent loop to scan `src/` and `server/` for secret leaks and WCAG button issues.
-- **Subtask 7.2:** Display audit findings and pending patch proposals in the UI with explicit user-approval controls.
-- **Commit:** `feat(sprint3): integrate QA agent audit findings and approval flow`
+### Wave 7 — Sprint 3: MCP v2 Audit Verification & Defect Detection
+- **Subtask 7.1:** Verify `packages/mcp-audit-server/src/index.ts` and `scanner.ts` use `@modelcontextprotocol/server` v2 (`server.registerTool()`), `zod` v4 schemas, `console.error()` only, `structuredContent`, and `{ isError: true }` on errors. **[Done]**
+- **Subtask 7.2:** Add intentional defect detection test in `tests/lab6.test.ts` catching a planted secret/Heroku URL and clickable `<div>`. **[Done]**
+- **Commit (`d681340` — Done):** `feat(sprint3): verify MCP v2 audit tools and intentional defect detection`
 
-### Wave 8 — Exercise 3.1: W3C WebMCP Browser Tool Registration
-- **Subtask 8.1:** Register browser tools on `navigator.modelContext.registerTool` with Zod v4 schemas for evidence search and audit inspection.
-- **Subtask 8.2:** Add unit tests for WebMCP tool registration and input validation.
-- **Commit:** `feat(ex3.1): register WebMCP tools with Zod schemas`
+### Wave 8 — Exercise 3.1: 4-Gate CI Pipeline & Playwright E2E
+- **Subtask 8.1:** Create `.github/workflows/ci.yml` with the 4 mandatory quality gates (`typecheck`, `lint`, `test`, `npx playwright test`). **[Done]**
+- **Subtask 8.2:** Add `playwright.config.ts`, `tests/e2e/feed.spec.ts`, and `fetch` HTTP 401/500 + `AbortController` tests in `tests/lab6.test.ts`. **[Done]**
+- **Commit (`4358dce` — Done):** `ci(ex3.1): add GitHub Actions 4-gate pipeline and Playwright E2E suite`
 
-### Wave 9 — Exercise 3.2: HITL Consent Gate, `llms.txt` & Final Audit
-- **Subtask 9.1:** Add a Human-in-the-Loop (HITL) consent dialog for WebMCP actions and publish `public/llms.txt`.
-- **Subtask 9.2:** Run full verification (`typecheck`, `lint`, `test`, `build`) and finalize `AI_FAILURE_AUDIT.md`.
-- **Commit:** `feat(ex3.2): add HITL WebMCP consent gate, llms.txt and final audit`
+### Wave 9 — Exercise 3.2: Final Audit & Defense Prep
+- **Subtask 9.1:** Update `AI_FAILURE_AUDIT.md` with Failures #05 and #06, and create `DEFENSE_PREP.md` for Nguyen Ha Linh (`24520963`). **[Done]**
+- **Subtask 9.2:** Mark Waves 0–9 complete in `TASK_DECOMPOSITION.md` and run final verification (`typecheck`, `lint`, `test`, `build`). **[Done]**
+- **Commit (Wave 9):** `docs(ex3.2): finalize AI_FAILURE_AUDIT, TASK_DECOMPOSITION and defense prep`

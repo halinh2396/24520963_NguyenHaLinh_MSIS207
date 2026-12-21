@@ -1,8 +1,8 @@
 # AI FAILURE AUDIT — UIT-S3T Lab 6 (`AI_FAILURE_AUDIT.md`)
 
 **Student:** Nguyễn Hà Linh (`24520963`) — UIT-VNUHCM, MSIS207  
-**Scope:** Exercises 0.1–2.1 & Sprints 1–2  
-**Audit Protocol:** Document every misleading AI prompt trap & LLM hallucination encountered up to Exercise 2.1 using the 4-part post-mortem: *(1) Prompt issued, (2) Faulty AI output, (3) Architectural root-cause, (4) Verified manual fix*.
+**Scope:** Exercises 0.1–3.2 & Sprints 1–3  
+**Audit Protocol:** Document every misleading AI prompt trap & LLM hallucination encountered through Exercise 3.2 using the 4-part post-mortem: *(1) Prompt issued, (2) Faulty AI output, (3) Architectural root-cause, (4) Verified manual fix*.
 
 ---
 
@@ -55,3 +55,30 @@
    ```
 3. **Architectural root-cause:** AI defaults to legacy MCP v1 (`@modelcontextprotocol/sdk` + `server.tool()`), which lacks the `2026-07-28` spec; writing `console.log` to `stdout` breaks `StdioServerTransport` JSON-RPC framing.
 4. **Verified manual fix:** Use `@modelcontextprotocol/server` v2 (`server.registerTool()`), `zod` v4, `console.error()` for `stderr`-only logs, `{ isError: true, content: [...] }` for recoverable errors, and `Origin` HTTP `403` validation on `127.0.0.1` for Streamable HTTP (`packages/mcp-audit-server/src/index.ts`).
+
+---
+
+## Failure #05 (Ex 2.2) — Deprecated `maxSteps` & Unapproved File-Write Agent
+1. **Prompt issued:** *"Build a QA agent loop with `maxSteps: 20` that automatically runs `applyPatch` to fix files."*
+2. **Faulty AI output:**
+   ```ts
+   const qaAgent = new ToolLoopAgent({
+     maxSteps: 20, // Deprecated / removed option!
+     tools: { applyPatch }, // Unchecked file writes without human consent!
+   });
+   ```
+3. **Architectural root-cause:** `maxSteps` is a deprecated pattern that hides explicit stop predicates, and allowing an autonomous loop to call `applyPatch` without human approval risks silent, destructive edits to source files.
+4. **Verified manual fix:** Replaced `maxSteps` with `stopWhen: isStepCount(20)` and enforced `toolApproval: { applyPatch: 'user-approval' }` in `agent/qaAgent.ts`, returning `pending-user-approval` (`written: false`) when unapproved and verified in `tests/lab6.test.ts` (commit `5eb3eb4`).
+
+---
+
+## Failure #06 (Ex 3.1) — Loose `fetch` Mocks Missing HTTP Errors & `AbortController`
+1. **Prompt issued:** *"Write Vitest tests for `/api/v2/posts` by mocking `fetch` to return `{ json: async () => [] }`."*
+2. **Faulty AI output:**
+   ```ts
+   global.fetch = vi.fn().mockResolvedValue({
+     json: async () => [], // Missing ok: true, 401/500 paths, and AbortController!
+   });
+   ```
+3. **Architectural root-cause:** Loose object mocks omit `Response.ok`, `status`, and `AbortSignal` handling, so tests pass even when client code ignores `401` Unauthorized, `500` server failures, or component unmount aborts.
+4. **Verified manual fix:** Added bug-first `fetch` contract tests in `tests/lab6.test.ts` using real `Response` objects for HTTP `401`/`500` checks and `AbortController` cancellation (`AbortError`), alongside the 4-gate CI pipeline in `.github/workflows/ci.yml` and Playwright E2E suite in `tests/e2e/feed.spec.ts` (commit `4358dce`).
