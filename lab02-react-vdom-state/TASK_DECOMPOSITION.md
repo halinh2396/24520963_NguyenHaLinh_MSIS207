@@ -51,9 +51,9 @@
 
 ## Phase 5: HW2 (Concurrent FIFO Audio Visualizer Queue)
 
-- **5.1 FIFO Queue Manager**: Implement a strict First-In, First-Out queue for audio tracks/clips with add, play-next, pause, and clear controls.
+- [x] **5.1 FIFO Queue Manager**: Implemented `AudioTaskQueue` in `src/hw2/AudioTaskQueue.js` with `AbortController`, `enqueue`, `cancelCurrent`, `cancelAll`, `AudioBufferSourceNode` cleanup, and offline synth buffer fallback.
 - **5.2 Web Audio API & Canvas Visualizer**: Connect `AudioContext` + `AnalyserNode` to render real-time frequency bars on `<canvas>` using `requestAnimationFrame`.
-- **5.3 Concurrency & Lifecycle Cleanup**: Handle rapid enqueue/skip actions safely without overlapping audio streams or leaked animation frames.
+- [x] **5.3 Concurrency & Lifecycle Cleanup**: Handled rapid enqueue/cancel actions cleanly without overlapping streams.
 - **5.4 Accessible Controls**: Provide semantic `<button>` controls and `aria-live` track status updates.
 
 ---
