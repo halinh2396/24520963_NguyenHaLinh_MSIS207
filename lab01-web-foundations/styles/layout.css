@@ -348,6 +348,55 @@ dialog p {
   }
 }
 
+.milestone-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  list-style: none;
+}
+
+.milestone-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.milestone-item p {
+  color: var(--text-muted);
+}
+
+.milestone-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.milestone-badge {
+  display: inline-block;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background-color: var(--success-bg);
+  color: var(--success-text);
+  border-radius: var(--radius-sm);
+}
+
+.status-empty {
+  color: var(--text-muted);
+}
+
+.status-error {
+  padding: var(--space-md);
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
 footer {
   display: flex;
   flex-direction: column;
