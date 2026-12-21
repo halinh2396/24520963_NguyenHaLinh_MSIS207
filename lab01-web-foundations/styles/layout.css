@@ -151,6 +151,12 @@ figure {
   align-items: flex-start;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 figure img {
   border-radius: 50%;
   border: 2px solid var(--border-color);
@@ -395,6 +401,11 @@ dialog p {
   color: var(--error-text);
   border-radius: var(--radius-sm);
   font-weight: 600;
+}
+
+#projects,
+#contact {
+  content-visibility: auto;
 }
 
 footer {
