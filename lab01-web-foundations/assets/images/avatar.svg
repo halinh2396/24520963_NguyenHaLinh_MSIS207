@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-labelledby="avatar-title">
+  <title id="avatar-title">Portrait illustration of Nguyen Ha Linh</title>
+  <rect width="160" height="160" rx="80" fill="#e2e8f0" />
+  <circle cx="80" cy="60" r="28" fill="#475569" />
+  <path d="M32 142c4-28 24-44 48-44s44 16 48 44" fill="#334155" />
+</svg>

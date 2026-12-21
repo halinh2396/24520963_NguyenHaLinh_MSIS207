@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nguyen Ha Linh — Information Systems Portfolio</title>
+  <link rel="stylesheet" href="styles/reset.css">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <script src="scripts/theme.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <h1>Nguyen Ha Linh — Information Systems Student</h1>
+    <p>Student ID: 24520963 | UIT (VNUHCM), Faculty of Information Systems</p>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button type="button" id="theme-btn" aria-pressed="false">Toggle Theme</button>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About Me</h2>
+      <figure>
+        <img
+          src="assets/images/avatar.svg"
+          alt="Portrait illustration of Nguyen Ha Linh"
+          width="160"
+          height="160"
+          loading="lazy"
+          decoding="async"
+        >
+        <figcaption>Nguyen Ha Linh — Information Systems, UIT (VNUHCM)</figcaption>
+      </figure>
+      <p>
+        I am a third-year student in the Faculty of Information Systems at the University of Information Technology (UIT - VNUHCM). I focus on building accessible, semantic, and fast web applications with clean HTML5, CSS, and JavaScript.
+      </p>
+      <p>
+        Email: <a href="mailto:24520963@gm.uit.edu.vn">24520963@gm.uit.edu.vn</a>
+      </p>
+    </section>
+
+    <section id="courses" aria-labelledby="courses-heading">
+      <h2 id="courses-heading">Current Courses</h2>
+      <table>
+        <caption>UIT Information Systems Coursework</caption>
+        <thead>
+          <tr>
+            <th scope="col">Course Code</th>
+            <th scope="col">Course Name</th>
+            <th scope="col">Focus Area</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>MSIS207</td>
+            <td>Web Application Development</td>
+            <td>Semantic HTML5, Modern CSS, ES6+ JavaScript</td>
+          </tr>
+          <tr>
+            <td>SE104</td>
+            <td>Introduction to Software Engineering</td>
+            <td>Requirements Analysis, Design Patterns, Testing</td>
+          </tr>
+          <tr>
+            <td>IT004</td>
+            <td>Database Systems</td>
+            <td>Relational Modeling, SQL, Query Optimization</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Technical Skills</h2>
+      <ul>
+        <li>HTML5: Semantic landmarks, accessible forms, and ARIA attributes</li>
+        <li>CSS3: Design tokens, CSS Grid, Flexbox, and mobile-first responsive layouts</li>
+        <li>JavaScript (ES6+): DOM manipulation, Web Audio API, and state management</li>
+        <li>Databases: Relational schema design and SQL queries</li>
+        <li>Tools: Git version control and browser developer tools</li>
+      </ul>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      <article class="project-card">
+        <h3>Lab 1 Drum Kit</h3>
+        <p>
+          An interactive browser drum kit using keyboard events, polyphonic Web Audio playback, and a FIFO beat recorder.
+        </p>
+        <p><a href="pages/drum-kit.html">Open Drum Kit</a></p>
+      </article>
+
+      <article class="project-card">
+        <h3>Event Hub</h3>
+        <p>
+          A university event registration page featuring a drift-free UTC countdown timer and an accessible state-machine form.
+        </p>
+        <p><a href="pages/event-hub.html">Open Event Hub</a></p>
+      </article>
+
+      <article class="project-card">
+        <h3>UIT Study Notes Portal</h3>
+        <p>
+          A structured study resource for Information Systems courses covering database design, software engineering, and web standards.
+        </p>
+        <p><a href="#courses">View Coursework</a></p>
+      </article>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact Me</h2>
+      <form action="#" method="POST">
+        <p>
+          <label for="contact-name">Full Name</label>
+          <input
+            type="text"
+            id="contact-name"
+            name="name"
+            required
+            minlength="3"
+            aria-describedby="contact-name-hint"
+          >
+          <small id="contact-name-hint">Enter at least 3 characters.</small>
+        </p>
+
+        <p>
+          <label for="contact-email">Email Address</label>
+          <input
+            type="email"
+            id="contact-email"
+            name="email"
+            required
+            aria-describedby="contact-email-hint"
+          >
+          <small id="contact-email-hint">Example: 24520963@gm.uit.edu.vn</small>
+        </p>
+
+        <p>
+          <label for="contact-message">Message</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="4"
+            required
+            minlength="3"
+            aria-describedby="contact-message-hint"
+          ></textarea>
+          <small id="contact-message-hint">Write at least 3 characters describing your inquiry.</small>
+        </p>
+
+        <button type="submit">Send Message</button>
+      </form>
+
+      <dialog id="contact-dialog" aria-labelledby="dialog-title">
+        <h3 id="dialog-title">Message Status</h3>
+        <p id="dialog-message">Thank you for reaching out.</p>
+        <button type="button" id="dialog-close-btn">Close</button>
+      </dialog>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Nguyen Ha Linh (24520963) — UIT (VNUHCM), Faculty of Information Systems.</p>
+    <p><a href="mailto:24520963@gm.uit.edu.vn">24520963@gm.uit.edu.vn</a></p>
+  </footer>
+</body>
+</html>
