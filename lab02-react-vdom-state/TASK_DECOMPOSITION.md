@@ -42,10 +42,10 @@
 
 ## Phase 4: HW1 (WCAG 2.2 AA Data-Grid)
 
-- **4.1 Semantic Table Structure**: Build `<table role="grid">` with `<thead>`, `<tbody>`, `scope="col"`, and `aria-sort`.
-- **4.2 Keyboard Navigation**: Implement `keydown` + `e.key` roving tabindex (`ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight`, `Home`, `End`, `Enter`, `Space`).
-- [x] **4.3 Sorting, Filtering & Live Announcements (Logic)**: Implemented pure `filterRows`, `sortRows`, `nextSortDirection`, `paginateRows`, and 24 UIT records in `dataGridLogic.js`.
-- **4.4 WCAG 2.2 AA Contrast & Focus**: Ensure visible `:focus-visible` outlines, 4.5:1 text contrast, and >= 24x24px target sizes.
+- [x] **4.1 Semantic Table Structure**: Built `<table role="grid">` with `<thead>`, `<tbody>`, `<th scope="col">`, and `aria-sort` in `DataGrid.js`.
+- [x] **4.2 Keyboard Navigation**: Implemented `keydown` + `e.key` cell navigation (`ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight`, `Enter`, `Space`).
+- [x] **4.3 Sorting, Filtering & Live Announcements**: Connected `dataGridLogic.js` sorting, search filtering, pagination, and `aria-live="polite"` status updates.
+- [x] **4.4 WCAG 2.2 AA Contrast & Focus**: Added high-contrast styling (>= 4.5:1), >= 24x24px targets, and `:focus-visible` outlines in `datagrid.css`.
 
 ---
 
