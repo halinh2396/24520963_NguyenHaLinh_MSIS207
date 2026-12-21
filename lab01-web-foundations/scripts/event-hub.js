@@ -70,10 +70,19 @@ const FORM_STATES = {
   ERROR: 'error',
 };
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function sanitizeInput(value) {
+  if (typeof value !== 'string') {
+    return '';
+  }
+  return value.replace(/[\u0000-\u001F\u007F]/g, '').trim();
+}
+
 function submitRegistrationRequest(payload) {
   return new Promise((resolve, reject) => {
     window.setTimeout(() => {
-      if (!payload.email.includes('@')) {
+      if (!EMAIL_PATTERN.test(payload.email)) {
         reject(new Error('Please enter a valid email address containing @.'));
         return;
       }
@@ -94,11 +103,19 @@ function initRegistrationForm() {
   }
 
   const submitBtn = form.querySelector('button[type="submit"]');
+  let formState = FORM_STATES.IDLE;
 
-  function setFormState(state, feedbackText) {
+  function renderFeedbackMessage(nodes) {
+    feedbackEl.replaceChildren(...nodes);
+  }
+
+  function setFormState(state, feedbackNodes) {
+    formState = state;
     form.dataset.state = state;
 
     if (submitBtn) {
+      submitBtn.disabled = state === FORM_STATES.SUBMITTING;
+
       if (state === FORM_STATES.SUBMITTING) {
         submitBtn.textContent = 'Submitting...';
       } else if (state === FORM_STATES.SUCCESS) {
@@ -110,37 +127,79 @@ function initRegistrationForm() {
       }
     }
 
-    if (typeof feedbackText === 'string') {
-      feedbackEl.textContent = feedbackText;
+    if (Array.isArray(feedbackNodes)) {
+      renderFeedbackMessage(feedbackNodes);
     }
   }
 
-  setFormState(FORM_STATES.IDLE, 'Complete the form above to reserve your seat.');
+  setFormState(FORM_STATES.IDLE, [
+    document.createTextNode('Complete the form above to reserve your seat.'),
+  ]);
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
-    const fullName = nameInput.value.trim();
-    const email = emailInput.value.trim();
-    const trackOption = trackSelect.options[trackSelect.selectedIndex];
-    const trackLabel = trackOption ? trackOption.textContent : '';
-
-    if (fullName.length < 3 || !trackSelect.value) {
-      setFormState(FORM_STATES.ERROR, 'Please enter your full name (at least 3 characters) and select a track.');
+    if (formState === FORM_STATES.SUBMITTING) {
       return;
     }
 
-    setFormState(FORM_STATES.SUBMITTING, 'Submitting your registration, please wait...');
+    const fullName = sanitizeInput(nameInput.value);
+    const email = sanitizeInput(emailInput.value);
+    const trackValue = sanitizeInput(trackSelect.value);
+    const trackOption = trackSelect.options[trackSelect.selectedIndex];
+    const trackLabel = sanitizeInput(trackOption ? trackOption.textContent : '');
+
+    if (fullName.length < 3 || fullName.length > 100) {
+      setFormState(FORM_STATES.ERROR, [
+        document.createTextNode('Please enter your full name (3 to 100 characters).'),
+      ]);
+      return;
+    }
+
+    if (!EMAIL_PATTERN.test(email)) {
+      setFormState(FORM_STATES.ERROR, [
+        document.createTextNode('Please enter a valid student email address.'),
+      ]);
+      return;
+    }
+
+    if (!trackValue) {
+      setFormState(FORM_STATES.ERROR, [
+        document.createTextNode('Please select a session track.'),
+      ]);
+      return;
+    }
+
+    setFormState(FORM_STATES.SUBMITTING, [
+      document.createTextNode('Submitting your registration, please wait...'),
+    ]);
 
     try {
-      await submitRegistrationRequest({ fullName, email, trackLabel });
+      const result = await submitRegistrationRequest({ fullName, email, trackLabel });
       form.reset();
-      setFormState(
-        FORM_STATES.SUCCESS,
-        `Registration confirmed for ${fullName} in ${trackLabel}.`
-      );
+
+      const nameStrong = document.createElement('strong');
+      nameStrong.textContent = result.fullName;
+
+      const trackStrong = document.createElement('strong');
+      trackStrong.textContent = result.trackLabel;
+
+      const emailSpan = document.createElement('span');
+      emailSpan.textContent = result.email;
+
+      setFormState(FORM_STATES.SUCCESS, [
+        document.createTextNode('Registration confirmed for '),
+        nameStrong,
+        document.createTextNode(' ('),
+        emailSpan,
+        document.createTextNode(') in '),
+        trackStrong,
+        document.createTextNode('.'),
+      ]);
     } catch (error) {
-      setFormState(FORM_STATES.ERROR, error.message);
+      setFormState(FORM_STATES.ERROR, [
+        document.createTextNode(error.message),
+      ]);
     }
   });
 }
