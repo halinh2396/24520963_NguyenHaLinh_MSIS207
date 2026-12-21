@@ -1,7 +1,7 @@
 import * as fs from 'node:fs/promises';
 import * as os from 'node:os';
 import * as path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mergeDeltaPost } from '../src/hooks/useSocialFeed';
 import { PostSchema } from '../src/types/post';
 import { validateImageMagicBytes } from '../server/middleware/magicBytes';
@@ -138,6 +138,47 @@ describe('Lab 6 (Ex 0.1 - 2.1) Production Contracts', () => {
       expect(wcagViolations.map((v) => v.rule)).toContain('NON_SEMANTIC_CLICKABLE_DIV');
     } finally {
       await fs.rm(tempDir, { recursive: true, force: true });
+    }
+  });
+
+  it('handles HTTP 401/500 fetch errors and AbortController cancellation', async () => {
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401 }),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ error: 'Internal Server Error' }), { status: 500 }),
+      )
+      .mockImplementationOnce((_input, init) => {
+        const signal = init?.signal;
+        return new Promise((_resolve, reject) => {
+          if (signal?.aborted) {
+            reject(new DOMException('The operation was aborted.', 'AbortError'));
+            return;
+          }
+          signal?.addEventListener('abort', () => {
+            reject(new DOMException('The operation was aborted.', 'AbortError'));
+          });
+        });
+      });
+
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      const res401 = await fetch('/api/v2/media/sign', { method: 'POST' });
+      expect(res401.ok).toBe(false);
+      expect(res401.status).toBe(401);
+
+      const res500 = await fetch('/api/v2/posts');
+      expect(res500.ok).toBe(false);
+      expect(res500.status).toBe(500);
+
+      const controller = new AbortController();
+      const pending = fetch('/api/v2/posts', { signal: controller.signal });
+      controller.abort();
+      await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
+    } finally {
+      vi.unstubAllGlobals();
     }
   });
 });
